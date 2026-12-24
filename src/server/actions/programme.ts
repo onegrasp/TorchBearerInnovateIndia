@@ -79,7 +79,7 @@ export async function verifyEnrolmentPayment(input: z.infer<typeof verifySchema>
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = p.data;
   if (!verifyCheckoutSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) return { ok: false, message: "We couldn't verify this payment. If money was taken, it will be reconciled automatically." };
   const admin = createAdminClient();
-  const { data: order } = await admin.from("orders").select("user_id").eq("razorpay_order_id", razorpay_order_id).maybeSingle();
+  const { data: order } = await admin.from("orders").select("user_id, purpose").eq("razorpay_order_id", razorpay_order_id).maybeSingle();
   if (!order || order.user_id !== viewer.id) return { ok: false, message: "Order not found." };
   // Confirm with the gateway rather than trusting the browser.
   let res: Awaited<ReturnType<typeof settleOrder>>;
@@ -88,11 +88,11 @@ export async function verifyEnrolmentPayment(input: z.infer<typeof verifySchema>
     res = await settleOrder({ razorpayOrderId: razorpay_order_id, razorpayPaymentId: razorpay_payment_id, status: g.status, amountPaise: g.amount, method: g.method, via: "checkout_signature" });
   } catch (e) {
     console.error("payment settlement failed", e);
-    return { ok: false, message: "We couldn't confirm your payment yet. If money was taken, don't pay again; contact support if your enrolment stays inactive." };
+    return { ok: false, message: "We couldn't confirm your payment yet. If money was taken, don't pay again; contact support if it isn't shown as paid." };
   }
-  revalidatePath("/dashboard/individual/programme");
+  revalidatePath("/dashboard", "layout");
   if (!res.ok) return { ok: false, message: "The payment did not go through." };
-  return { ok: true, pending: "pending" in res && res.pending, message: "pending" in res && res.pending ? "Payment authorised. We'll confirm shortly." : "Payment received. Your enrolment is active." };
+  return { ok: true, pending: "pending" in res && res.pending, message: "pending" in res && res.pending ? "Payment authorised. We'll confirm shortly." : order.purpose === "programme_enrolment" ? "Payment received. Your enrolment is active." : "Payment received. Thank you." };
 }
 
 /** Local test simulator only: produces a correctly signed payment response without any gateway. */
@@ -102,7 +102,7 @@ export async function simulatePayment(orderId: string, outcome: "success" | "fai
   const paymentId = `pay_sim_${Date.now().toString(36)}`;
   if (outcome === "failure") {
     await settleOrder({ razorpayOrderId: orderId, razorpayPaymentId: paymentId, status: "failed", amountPaise: -1, method: "simulator", via: "checkout_signature" });
-    return { ok: false, message: "Test payment failed. Your enrolment is not active. You can try again." };
+    return { ok: false, message: "Test payment failed. Nothing was activated. You can try again." };
   }
   return verifyEnrolmentPayment({ razorpay_order_id: orderId, razorpay_payment_id: paymentId, razorpay_signature: signPayment(orderId, paymentId) });
 }

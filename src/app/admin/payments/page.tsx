@@ -30,7 +30,7 @@ export default async function AdminPayments() {
           return (
             <tr key={o.id}>
               <td className={td}>{formatDateTime(o.created_at)}</td>
-              <td className={td}><p className="font-semibold">{p.full_name}</p><p className="text-xs text-muted-foreground">{p.email}</p></td>
+              <td className={td}><p className="font-semibold">{p.full_name}</p><p className="text-xs text-muted-foreground">{p.email}</p><p className="text-xs text-muted-foreground">{humanize(o.purpose)}</p></td>
               <td className={`${td} tabular-nums`}>{formatINR(o.amount_paise)}</td>
               <td className={td}><StatusBadge status={o.status} /><p className="mt-1 font-mono text-[0.65rem] text-muted-foreground">{o.razorpay_order_id}</p></td>
               <td className={td}>{pay ? <><StatusBadge status={pay.status} /><p className="mt-1 text-xs text-muted-foreground">{humanize(pay.verified_via)} · {pay.method}</p></> : "—"}</td>

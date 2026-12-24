@@ -1,5 +1,6 @@
 import { ArrowRight, Clock } from "lucide-react";
 import { NextSteps } from "@/components/dashboard/next-steps";
+import { ParticipationFee } from "@/components/dashboard/participation-fee";
 import { PackageDetails } from "@/components/dashboard/package-breakdown";
 import { getActivePackage } from "@/lib/data/public";
 import { PageTitle } from "@/components/dashboard/shell";
@@ -30,6 +31,7 @@ export default async function InstitutionOverview() {
   return (
     <>
       <PageTitle title={inst.name} description={`${labelOf(INSTITUTION_TYPES, inst.institution_type)} · ${[inst.district, inst.state].filter(Boolean).join(", ")}`} action={<StatusBadge status={inst.onboarding_status} label={approved ? "Approved" : humanize(inst.onboarding_status)} />} />
+      <ParticipationFee audience="institution" userId={v.id} ready={approved} />
       {!approved ? (
         <Card className="mb-8 border-l-4 border-l-warning"><CardBody className="flex gap-4">
           <Clock className="mt-1 size-6 shrink-0 text-warning" aria-hidden />
@@ -46,10 +48,10 @@ export default async function InstitutionOverview() {
         { title: "Get your institution approved", text: "OneGrasp checks your institution and nodal officer. Your status is shown at the top of this page." },
         { title: "Invite your students", text: "After approval, share your invite link or QR code so students register under your institution.", ...(approved ? { href: "/dashboard/institution/invite", cta: "Invite students" } : {}) },
         { title: "Choose how to take part", text: "Nominate students for a monthly YGIC in Hyderabad, or ask us to conduct YGIC on your campus.", href: "/events", cta: "See the dates" },
-        { title: "Request YGIC on your campus", text: "Tell us your preferred month and student numbers. Terms and any fee are agreed with you before anything is charged.", href: "/contact?topic=institutions", cta: "Send a request" },
+        { title: "Request YGIC on your campus", text: "Pay the hosting fee at the top of this page, then tell us your preferred month and student numbers.", href: "/contact?topic=institutions", cta: "Send a request" },
       ]} />
       {pkg && <PackageDetails pkg={pkg} title="What your students receive with the Torchbearer Programme"
-        intro="The fee is per student. Choose the students who should join, and our team agrees the numbers, schedule and payment with you before anything is charged." />}
+        intro="The fee is per student. Your students register as individuals, and those who choose the training pay from their own dashboard." />}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <MetricCard label="Students sharing with you" value={approved ? students?.length ?? 0 : "—"} />
         <MetricCard label="Projects submitted" value={approved ? submitted.length : "—"} />

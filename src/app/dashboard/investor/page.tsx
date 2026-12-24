@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { NextSteps } from "@/components/dashboard/next-steps";
+import { ParticipationFee } from "@/components/dashboard/participation-fee";
 import { InvestorGuide } from "@/components/dashboard/investor-guide";
 import { PageTitle } from "@/components/dashboard/shell";
 import { Card, CardBody, CardHeader, MetricCard, Notice } from "@/components/ui/card";
@@ -27,6 +28,7 @@ export default async function InvestorOverview({ searchParams }: { searchParams:
   return (
     <>
       <PageTitle title={welcome ? `Welcome, ${v.fullName.split(" ")[0]}` : ip?.organisation_name ?? "Investor dashboard"} description={`${labelOf(INVESTOR_CATEGORIES, ip?.category)} · ${ip?.country}`} action={<StatusBadge status={ip?.verification_status ?? "pending"} label={verified ? "Verified" : humanize(ip?.verification_status)} />} />
+      <ParticipationFee audience="investor" userId={v.id} ready={verified} />
       {!verified ? (
         <Card className="mb-8 border-l-4 border-l-warning"><CardBody className="flex gap-4">
           <ShieldCheck className="mt-1 size-6 shrink-0 text-warning" aria-hidden />
@@ -43,7 +45,7 @@ export default async function InvestorOverview({ searchParams }: { searchParams:
       )}
       <NextSteps title="How to invest through YGIC" description="Follow these in order." steps={[
         { title: "Complete your preferences", text: "Choose the sectors and project stages you're interested in.", href: "/dashboard/investor/profile", cta: "Update preferences" },
-        { title: "Get verified", text: "Our investor relations team checks your organisation before you can see projects. Any participation fee is confirmed with you before you're charged." },
+        { title: "Get verified", text: "Our investor relations team checks your organisation before you can see projects. Once verified, pay the participation fee at the top of this page." },
         { title: "Choose the ideas you like", text: "Browse screened projects and save the best ones.", ...(verified ? { href: "/dashboard/investor/discover", cta: "Discover projects" } : {}) },
         { title: "Ask to work together", text: "Request an introduction. The innovator decides whether to accept." },
       ]} />

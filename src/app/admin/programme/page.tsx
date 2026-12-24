@@ -7,7 +7,7 @@ import { ActionForm } from "@/components/admin/forms";
 import { MilestoneSelect, PaymentsToggle, RejectApplication } from "@/components/admin/programme-controls";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { approveApplication, createBatch } from "@/server/actions/admin";
+import { approveApplication, createBatch, updateParticipationFee } from "@/server/actions/admin";
 import { formatDate, formatINR, humanize } from "@/lib/utils";
 
 export default async function AdminProgramme() {
@@ -19,6 +19,7 @@ export default async function AdminProgramme() {
     supabase.from("programme_enrolments").select("*, profiles!programme_enrolments_user_id_fkey(full_name), programme_batches(name), programme_milestones(id, title, status, sort)").order("created_at", { ascending: false }),
     supabase.from("programme_batches").select("*").order("created_at", { ascending: false }),
   ]);
+  const { data: fees } = await supabase.from("participation_fees").select("*").order("audience");
   const pending = (apps ?? []).filter((a) => a.status === "application");
   return (
     <>
@@ -26,6 +27,18 @@ export default async function AdminProgramme() {
       {pkg && (
         <Card className="mb-6"><CardHeader title={pkg.name} description={`Fee ${formatINR(pkg.fee_paise)} · stated value ${formatINR(pkg.total_stated_value_paise)} · terms ${pkg.terms_version}`} action={<StatusBadge status={pkg.payments_enabled ? "active" : "pending"} label={pkg.payments_enabled ? "Payments on" : "Payments off"} />} />
           <CardBody className="space-y-3">{!pkg.payments_enabled && <Notice tone="warning">Payments stay off until OneGrasp confirms exact deliverables, duration, taxes, publication terms and refund policy.</Notice>}<PaymentsToggle packageId={pkg.id} enabled={pkg.payments_enabled} /></CardBody></Card>
+      )}
+      {!!fees?.length && (
+        <Card className="mb-6"><CardHeader title="Institution and investor fees" description="Charged per programme, including GST, and shown at the top of their dashboards." />
+          <CardBody className="grid gap-6 md:grid-cols-2">
+            {fees.map((f) => (
+              <ActionForm key={f.audience} action={updateParticipationFee.bind(null, f.audience)} submit="Save" className="space-y-2 text-sm">
+                <p className="font-semibold">{f.name}</p>
+                <Input name="amount_rupees" type="number" min={1} defaultValue={f.amount_paise / 100} aria-label={`${f.name} amount in rupees`} />
+                <label className="flex items-center gap-2"><input type="checkbox" name="payments_enabled" defaultChecked={f.payments_enabled} className="size-4" /> Accept online payments</label>
+              </ActionForm>
+            ))}
+          </CardBody></Card>
       )}
       <h2 className="mb-3 text-lg font-semibold text-primary">Applications awaiting review ({pending.length})</h2>
       <div className="mb-8 grid gap-4 lg:grid-cols-2">

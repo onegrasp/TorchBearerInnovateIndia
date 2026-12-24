@@ -105,7 +105,7 @@ export default async function ProgrammePage() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           {viewer ? <ButtonLink href="/dashboard/individual/programme" variant="programme">Apply from my dashboard <ArrowRight className="size-4" aria-hidden /></ButtonLink>
             : <RegisterButton audience="individual" variant="programme">Register to apply</RegisterButton>}
-          <p className="text-sm text-muted-foreground">Payment is taken only after your application is approved and the terms are confirmed.</p>
+          <p className="text-sm text-muted-foreground">Payment is made from your dashboard after you accept the terms.</p>
         </div>
       </Section>
       <Section tone="white">

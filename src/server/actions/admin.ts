@@ -195,6 +195,15 @@ export async function setPaymentsEnabled(packageId: string, enabled: boolean) {
   revalidatePath("/admin/programme");
 }
 
+export async function updateParticipationFee(audience: string, _prev: AdminResult, fd: FormData): Promise<AdminResult> {
+  await requireStaff("programme.manage");
+  const rupees = Number(fd.get("amount_rupees"));
+  if (!Number.isInteger(rupees) || rupees < 1 || rupees > 1_000_000) return { ok: false, message: "Enter the amount in whole rupees." };
+  const { error } = await (await createClient()).from("participation_fees").update({ amount_paise: rupees * 100, payments_enabled: fd.get("payments_enabled") === "on", updated_at: new Date().toISOString() }).eq("audience", audience);
+  revalidatePath("/admin/programme");
+  return error ? fail(error) : ok("Fee saved.");
+}
+
 export async function createBatch(packageId: string, _prev: AdminResult, fd: FormData): Promise<AdminResult> {
   await requireStaff("programme.manage");
   const name = String(fd.get("name") ?? "").trim();

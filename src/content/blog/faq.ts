@@ -63,7 +63,7 @@ export const FAQ: Record<string, [question: string, answer: string][]> = {
   "how-schools-and-colleges-can-host-innovation-competitions": [
     ["How many students do we need?", "There is no fixed number for your own challenge. Start with a group your mentors can support well."],
     ["Who approves our institution?", "The Torchbearer Innovate India team reviews registrations before invite links are issued."],
-    ["Is there a charge?", "Registering is free. Ask the team about costs for hosting or paid training, and confirm them in writing."],
+    ["Is there a charge?", "Registering is free. Hosting YGIC has a fee, shown in your dashboard once your institution is approved, and student training is charged separately."],
   ],
   "why-innovation-matters-in-school-education": [
     ["Will project work hurt exam results?", "Plan it in limited, regular time slots so that it supports subjects instead of displacing revision."],

@@ -2,11 +2,11 @@ import "server-only";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type PackageComponent = { code: string; name: string; stated_value_paise: number; summary: string | null; includes: string[]; terms_note: string | null; sort: number };
-export type ProgrammePackage = { id: string; name: string; fee_paise: number; total_stated_value_paise: number; currency: string; payments_enabled: boolean; terms_version: string; package_components: PackageComponent[] };
+export type ProgrammePackage = { id: string; name: string; fee_paise: number; total_stated_value_paise: number; currency: string; payments_enabled: boolean; terms_version: string; tax_rate_bps: number; package_components: PackageComponent[] };
 
 export async function getActivePackage(): Promise<ProgrammePackage | null> {
   const { data } = await createPublicClient().from("programme_packages")
-    .select("id, name, fee_paise, total_stated_value_paise, currency, payments_enabled, terms_version, package_components(code, name, stated_value_paise, summary, includes, terms_note, sort)")
+    .select("id, name, fee_paise, total_stated_value_paise, currency, payments_enabled, terms_version, tax_rate_bps, package_components(code, name, stated_value_paise, summary, includes, terms_note, sort)")
     .eq("is_active", true).order("created_at").limit(1).maybeSingle();
   if (!data) return null;
   return { ...data, package_components: [...(data.package_components ?? [])].sort((a, b) => a.sort - b.sort) } as ProgrammePackage;

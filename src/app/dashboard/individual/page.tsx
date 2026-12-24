@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Compass, Lightbulb, ShieldAlert, Sparkles } from "lucide-react";
 import { NextSteps } from "@/components/dashboard/next-steps";
+import { TrainingFee } from "@/components/dashboard/training-fee";
 import { PackageDetails } from "@/components/dashboard/package-breakdown";
 import { getActivePackage } from "@/lib/data/public";
 import { PageTitle } from "@/components/dashboard/shell";
@@ -48,6 +49,8 @@ export default async function IndividualOverview({ searchParams }: { searchParam
         <div className="mb-6"><Notice tone="warning" title="Waiting for your parent or guardian"><span className="flex items-start gap-2"><ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />We sent a consent request to {ctx.guardian?.guardian_name}. You can explore and save drafts meanwhile.</span></Notice></div>
       )}
 
+      <TrainingFee userId={viewer.id} />
+
       {askPath ? (
         <Card className="mb-8 overflow-hidden">
           <div className="grain-navy px-6 py-8 text-white md:px-8">
@@ -88,7 +91,7 @@ export default async function IndividualOverview({ searchParams }: { searchParam
 
       <NextSteps title="How to take part in YGIC" description="YGIC runs every month in Hyderabad." steps={[
         { title: "If you have an idea: there is no programme fee", text: "Create your project, describe the problem and your solution, and submit it.", href: "/dashboard/individual/projects/new", cta: "Create my project" },
-        { title: "If you don't have an idea yet: join the training", text: `Apply to the Torchbearer Programme${pkg ? ` (${formatINR(pkg.fee_paise)})` : ""}. You pay only after we approve your application.`, href: "/dashboard/individual/programme", cta: "Apply for training" },
+        { title: "If you don't have an idea yet: join the training", text: `Apply to the Torchbearer Programme${pkg ? ` (${formatINR(pkg.fee_paise)})` : ""}. Pay at the top of this page to start.`, href: "/dashboard/individual/programme", cta: "About the training" },
         { title: "Book a YGIC date", text: "Choose a monthly programme and reserve your place.", href: "/events", cta: "See the dates" },
       ]} />
       {pkg && <PackageDetails pkg={pkg} title="Don't have an idea yet? What the training gives you"

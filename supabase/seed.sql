@@ -6,9 +6,9 @@ insert into public.programmes (id, slug, name, summary) values
 ('00000000-0000-4000-8000-000000000001', 'torchbearer', 'Torchbearer Programme',
  'A structured, mentor-guided development programme: from discovering strengths to facing investors.');
 
-insert into public.programme_packages (id, programme_id, name, fee_paise, total_stated_value_paise, currency, terms_version, payments_enabled)
+insert into public.programme_packages (id, programme_id, name, fee_paise, total_stated_value_paise, currency, terms_version, payments_enabled, tax_rate_bps)
 values ('00000000-0000-4000-8000-000000000101', '00000000-0000-4000-8000-000000000001',
-        'Torchbearer Programme 2027', 2500000, 10000000, 'INR', '2027-draft', false);
+        'Torchbearer Programme 2027', 2500000, 10000000, 'INR', '2027-draft', false, 1800);
 
 insert into public.package_components (package_id, code, name, stated_value_paise, summary, includes, terms_note, sort) values
 ('00000000-0000-4000-8000-000000000101', 'career_growth', 'Career Growth', 500000,

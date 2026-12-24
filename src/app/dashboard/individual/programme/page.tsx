@@ -3,9 +3,11 @@ import { PageTitle } from "@/components/dashboard/shell";
 import { Card, CardBody, CardHeader, Notice } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { PayButton } from "@/components/dashboard/pay-button";
+import { TrainingFee } from "@/components/dashboard/training-fee";
 import { ApplyForm, RecommendationResponse } from "@/components/dashboard/programme-forms";
 import { requireViewer } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { startEnrolmentPayment } from "@/server/actions/programme";
 import { getActivePackage } from "@/lib/data/public";
 import { formatDate, formatINR, humanize } from "@/lib/utils";
 
@@ -26,6 +28,7 @@ export default async function MyProgrammePage() {
   return (
     <>
       <PageTitle title="Torchbearer Programme" description="Optional, structured support from strengths to investor readiness." />
+      {!enrolment && <TrainingFee userId={viewer.id} />}
       <div className="space-y-6">
         {recs?.filter((r) => ["recommended", "clarification_requested"].includes(r.status)).map((r) => (
           <Card key={r.id} className="border-[#ecc8d0]">
@@ -50,7 +53,7 @@ export default async function MyProgrammePage() {
                 <CardBody className="space-y-4">
                   <ul className="grid gap-2 text-sm sm:grid-cols-2">{snap?.components.map((c) => <li key={c.code} className="rounded-md border border-border px-3 py-2">{c.name}</li>)}</ul>
                   <p className="text-sm text-muted-foreground">Read the <Link href="/terms" className="underline">terms</Link>, <Link href="/privacy" className="underline">privacy notice</Link> and <Link href="/refund-policy" className="underline">refund policy</Link> (version {snap?.terms_version}).</p>
-                  <PayButton enrolmentId={enrolment.id} termsVersion={snap?.terms_version ?? ""} amountLabel={formatINR(enrolment.price_paise)} />
+                  <PayButton start={startEnrolmentPayment.bind(null, enrolment.id, snap?.terms_version ?? "")} description="Torchbearer Programme enrolment" amountLabel={formatINR(enrolment.price_paise)} />
                 </CardBody>
               </Card>
             )}
@@ -77,7 +80,7 @@ export default async function MyProgrammePage() {
               <ul className="divide-y divide-border">{pkg.package_components.map((c) => <li key={c.code} className="flex justify-between gap-3 px-5 py-3 text-sm"><span className="font-semibold">{c.name}</span><span className="tabular-nums text-programme">{formatINR(c.stated_value_paise)}</span></li>)}</ul>
               <CardBody><Link href="/torchbearer-programme" className="text-sm font-semibold text-primary underline">Full programme details</Link></CardBody>
             </Card>
-            <Card><CardHeader title="Apply" description="No payment now. We'll talk first." /><CardBody><ApplyForm packageId={pkg.id} /></CardBody></Card>
+            <Card><CardHeader title="Prefer to talk first?" description="Apply without paying, and the team will contact you." /><CardBody><ApplyForm packageId={pkg.id} /></CardBody></Card>
           </div>
         ) : <Notice tone="info">The programme isn't open for applications right now.</Notice>}
       </div>

@@ -109,7 +109,8 @@ export async function settleOrder(params: { razorpayOrderId: string; razorpayPay
     });
     if (error?.code === "23505") return { ok: true }; // a concurrent delivery issued it
     must({ error });
-    await db.from("notifications").insert({ user_id: order.user_id, title: "Payment received", body: "Your Torchbearer Programme enrolment is now active.", link: "/dashboard/individual/programme" });
+    const home = { institution_hosting: "/dashboard/institution", investor_participation: "/dashboard/investor" }[order.purpose as string];
+    await db.from("notifications").insert({ user_id: order.user_id, title: "Payment received", body: home ? `Your ${snap.name ?? "fee"} is paid.` : "Your Torchbearer Programme enrolment is now active.", link: home ?? "/dashboard/individual/programme" });
   }
   return { ok: true };
 }
