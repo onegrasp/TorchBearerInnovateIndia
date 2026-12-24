@@ -15,7 +15,7 @@ export default async function MediaPage() {
     <>
       <PageHero photo={photo("ygic-652")} crumbs="Media" eyebrow="Media centre" title="Photos, films and press coverage"
         intro="The official record of YGIC, Torchbearer Innovate India and OneGrasp events." />
-      <nav aria-label="On this page" className="sticky top-[72px] z-30 border-b border-border bg-white lg:top-[108px]">
+      <nav aria-label="On this page" className="sticky top-[72px] z-30 border-b border-border bg-white lg:top-[112px]">
         <div className="container-page flex gap-6 overflow-x-auto text-sm font-medium">
           {NAV.map(([h, l]) => <a key={h} href={h} className="whitespace-nowrap border-b-2 border-transparent py-3.5 text-foreground/80 hover:border-accent hover:text-primary">{l}</a>)}
         </div>

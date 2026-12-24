@@ -6,6 +6,7 @@ import { HeroSlider, type Slide } from "@/components/marketing/hero-slider";
 import { HeroAudienceButtons } from "@/components/marketing/hero-audience";
 import { NewsTicker } from "@/components/marketing/news-ticker";
 import { HowItWorks } from "@/components/marketing/how-it-works";
+import { Magazine } from "@/components/marketing/magazine";
 import { TakePart } from "@/components/marketing/take-part";
 import { AtAGlance } from "@/components/marketing/at-a-glance";
 import { ButtonLink } from "@/components/ui/button";
@@ -135,6 +136,8 @@ export default async function HomePage() {
           {VIDEOS.episodes.map((v) => <li key={v.id}><VideoCard video={v} /></li>)}
         </ul>
       </Section>
+
+      <Magazine />
 
       {/* Press */}
       <Section tone="white" id="press">

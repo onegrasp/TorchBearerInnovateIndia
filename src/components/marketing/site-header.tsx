@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Building2, ChevronDown, Landmark, Menu, Trophy, UserRound, X } from "lucide-react";
 import { Logo } from "./logo";
 import { AUDIENCE_ICON, useRegistration } from "@/components/registration/registration-modal";
 import { buttonClass } from "@/components/ui/button";
@@ -18,12 +18,14 @@ const YGIC_LINKS = [
   { href: "/ygic#results", label: "Results" },
 ];
 const MAIN = [
-  { href: "/institutions", label: "Institutions" },
-  { href: "/investors", label: "Investors" },
-  { href: "/individuals", label: "Individuals" },
+  { href: "/institutions", label: "Institutions", icon: Building2 },
+  { href: "/investors", label: "Investors", icon: Landmark },
+  { href: "/individuals", label: "Individuals", icon: UserRound },
 ];
-const NAV_BOX = "inline-flex h-10 items-center gap-1 rounded-md border-[1.5px] border-primary/30 px-3 text-[0.9rem] font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-muted xl:px-5";
-const NAV_BOX_ON = "border-accent bg-accent-soft hover:border-accent hover:bg-accent-soft";
+const NAV_BOX = "group inline-flex h-11 items-center gap-2 rounded-md border-[1.5px] border-primary/25 bg-white px-3 text-[0.92rem] font-semibold text-primary shadow-sm transition-colors hover:border-primary hover:bg-primary hover:text-white xl:px-5";
+const NAV_BOX_ON = "border-primary bg-primary text-white";
+const NAV_ICON = "hidden size-4 text-accent-strong group-hover:text-accent xl:block";
+const PILL = "inline-flex h-7 items-center gap-1.5 rounded-full border border-white/25 px-3 font-medium text-white hover:border-white hover:bg-white hover:text-primary";
 const UTILITY = [
   { href: "/about", label: "About" },
   { href: "/media", label: "Media and press" },
@@ -75,17 +77,17 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--border)]">
       <div className="hidden bg-primary text-white lg:block">
-        <div className="container-page flex h-9 items-center justify-between text-[0.78rem] text-white/75">
+        <div className="container-page flex h-10 items-center justify-between text-[0.78rem] text-white/75">
           <p>An initiative of <span className="font-semibold text-white">{SITE.org}</span></p>
-          <nav aria-label="Secondary" className="flex items-center gap-5">
-            {UTILITY.map((l) => <Link key={l.href} href={l.href} className={cn("hover:text-white", path === l.href && "text-white")}>{l.label}</Link>)}
+          <nav aria-label="Secondary" className="flex items-center gap-2.5 xl:gap-3">
+            {UTILITY.map((l) => <Link key={l.href} href={l.href} className={cn(PILL, path === l.href && "border-white bg-white text-primary")}>{l.label}</Link>)}
             <span className="h-3.5 w-px bg-white/25" aria-hidden />
             <a href={SITE.phoneHref} className="inline-flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" aria-hidden />{SITE.phone}</a>
             <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail className="size-3.5" aria-hidden />{SITE.email}</a>
             <span className="h-3.5 w-px bg-white/25" aria-hidden />
             {signedIn
-              ? <Link href={dashboardHref} className="font-semibold text-accent hover:text-white">My dashboard</Link>
-              : <Link href="/login" className="font-semibold text-accent hover:text-white">Log in</Link>}
+              ? <Link href={dashboardHref} className="inline-flex h-7 items-center rounded-full bg-accent px-4 font-semibold text-primary hover:bg-white">My dashboard</Link>
+              : <Link href="/login" className="inline-flex h-7 items-center rounded-full bg-accent px-4 font-semibold text-primary hover:bg-white">Log in</Link>}
           </nav>
         </div>
       </div>
@@ -102,6 +104,7 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
               setYgic((v) => mouse || !v);
             }}
               className={cn(NAV_BOX, ygicActive && NAV_BOX_ON)}>
+              <Trophy className={cn(NAV_ICON, ygicActive && "text-accent")} aria-hidden />
               YGIC <ChevronDown className="size-4" aria-hidden />
             </button>
             {ygic && (
@@ -118,6 +121,7 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
           {MAIN.map((l) => (
             <Link key={l.href} href={l.href} aria-current={path.startsWith(l.href) ? "page" : undefined}
               className={cn(NAV_BOX, path.startsWith(l.href) && NAV_BOX_ON)}>
+              <l.icon className={cn(NAV_ICON, path.startsWith(l.href) && "text-accent")} aria-hidden />
               {l.label}
             </Link>
           ))}
