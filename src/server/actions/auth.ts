@@ -86,8 +86,13 @@ export async function login(_prev: ActionResult | null, formData: FormData): Pro
   if (error) return { ok: false, message: "That email and password don't match an account." };
   const next = String(formData.get("next") ?? "");
   const viewer = await getViewer();
+  if (!viewer) {
+    // Signed in but no profile row: redirecting would bounce back here with no explanation.
+    await supabase.auth.signOut();
+    return { ok: false, message: "Your password is correct, but this account isn't fully set up. Please contact support." };
+  }
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : null;
-  redirect(safeNext ?? (viewer ? homeFor(viewer) : "/dashboard"));
+  redirect(safeNext ?? homeFor(viewer));
 }
 
 export async function logout() {
