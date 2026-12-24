@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { NextSteps } from "@/components/dashboard/next-steps";
+import { InvestorGuide } from "@/components/dashboard/investor-guide";
 import { PageTitle } from "@/components/dashboard/shell";
 import { Card, CardBody, CardHeader, MetricCard, Notice } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
@@ -39,6 +41,13 @@ export default async function InvestorOverview({ searchParams }: { searchParams:
           <ButtonLink href="/dashboard/investor/discover">Discover innovations <ArrowRight className="size-4" aria-hidden /></ButtonLink>
         </CardBody></Card>
       )}
+      <NextSteps title="How to invest through YGIC" description="Follow these in order." steps={[
+        { title: "Complete your preferences", text: "Choose the sectors and project stages you're interested in.", href: "/dashboard/investor/profile", cta: "Update preferences" },
+        { title: "Get verified", text: "Our investor relations team checks your organisation before you can see projects. Any participation fee is confirmed with you before you're charged." },
+        { title: "Choose the ideas you like", text: "Browse screened projects and save the best ones.", ...(verified ? { href: "/dashboard/investor/discover", cta: "Discover projects" } : {}) },
+        { title: "Ask to work together", text: "Request an introduction. The innovator decides whether to accept." },
+      ]} />
+      <InvestorGuide />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <MetricCard label="Projects discovered" value={verified ? discover?.length ?? 0 : "—"} />
         <MetricCard label="Projects saved" value={saved ?? 0} />

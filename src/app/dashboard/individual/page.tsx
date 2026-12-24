@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Compass, Lightbulb, ShieldAlert, Sparkles } from "lucide-react";
+import { NextSteps } from "@/components/dashboard/next-steps";
+import { PackageDetails } from "@/components/dashboard/package-breakdown";
+import { getActivePackage } from "@/lib/data/public";
 import { PageTitle } from "@/components/dashboard/shell";
 import { Card, CardBody, CardHeader, EmptyState, Notice } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
@@ -8,7 +11,7 @@ import { requireViewer } from "@/lib/auth";
 import { getIndividualContext, DISCOVERY_STEPS } from "@/lib/data/individual";
 import { chooseJourney } from "@/server/actions/projects";
 import { PROJECT_PIPELINE, PROJECT_STATUS_LABEL } from "@/lib/content";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatDate, formatINR } from "@/lib/utils";
 
 function nextAction(ctx: Awaited<ReturnType<typeof getIndividualContext>>) {
   const p = ctx.profile;
@@ -31,7 +34,7 @@ function nextAction(ctx: Awaited<ReturnType<typeof getIndividualContext>>) {
 export default async function IndividualOverview({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   const viewer = await requireViewer();
   const { welcome } = await searchParams;
-  const ctx = await getIndividualContext(viewer.id);
+  const [ctx, pkg] = await Promise.all([getIndividualContext(viewer.id), getActivePackage()]);
   const first = viewer.fullName.split(" ")[0];
   const askPath = !ctx.profile?.journey_path && ctx.projects.length === 0;
   const action = nextAction(ctx);
@@ -82,6 +85,14 @@ export default async function IndividualOverview({ searchParams }: { searchParam
           </CardBody>
         </Card>
       )}
+
+      <NextSteps title="How to take part in YGIC" description="YGIC runs every month in Hyderabad." steps={[
+        { title: "If you have an idea: there is no programme fee", text: "Create your project, describe the problem and your solution, and submit it.", href: "/dashboard/individual/projects/new", cta: "Create my project" },
+        { title: "If you don't have an idea yet: join the training", text: `Apply to the Torchbearer Programme${pkg ? ` (${formatINR(pkg.fee_paise)})` : ""}. You pay only after we approve your application.`, href: "/dashboard/individual/programme", cta: "Apply for training" },
+        { title: "Book a YGIC date", text: "Choose a monthly programme and reserve your place.", href: "/events", cta: "See the dates" },
+      ]} />
+      {pkg && <PackageDetails pkg={pkg} title="Don't have an idea yet? What the training gives you"
+        intro="The Torchbearer Programme takes you from finding your strengths to presenting an idea. If you already have an idea, you don't need it to take part in YGIC." />}
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
