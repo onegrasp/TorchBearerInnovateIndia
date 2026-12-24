@@ -24,14 +24,6 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   partialPrefetching: false,
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   async headers() {
     return [
       {
