@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Torchbearer Innovate India design tokens (plan section 3) */
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f4f5f7;
+  --surface-warm: #f7f4ee;
+  --foreground: #101828;
+  --muted-foreground: #475467;
+  --subtle-foreground: #667085;
+  --border: #e4e7ec;
+  --border-strong: #c8ccd4;
+  --primary: #0a1f44;          /* institutional navy */
+  --primary-2: #132d5c;
+  --primary-3: #1f3d73;
+  --primary-foreground: #ffffff;
+  --accent: #c89b3c;           /* gold: YGIC and awards */
+  --accent-strong: #8a6420;
+  --accent-soft: #f8f1e3;
+  --programme: #7a2337;        /* burgundy: Torchbearer Programme */
+  --programme-soft: #f7ebee;
+  --success: #1f6b45;
+  --success-soft: #e7f3ec;
+  --warning: #8a5a00;
+  --warning-soft: #fcf3de;
+  --danger: #a3262f;
+  --danger-soft: #fbe9ea;
+  --info: #1f3d73;
+  --info-soft: #eaf0f8;
+  --radius: 6px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-2: var(--primary-2);
+  --color-primary-3: var(--primary-3);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-programme: var(--programme);
+  --color-programme-soft: var(--programme-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --radius-card: var(--radius);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-serif: var(--font-poppins), system-ui, sans-serif;
+  --color-surface-warm: var(--surface-warm);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  font-size: 15px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.container-page { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .container-page { padding-inline: 40px; } }
+
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.display { font-family: var(--font-serif); letter-spacing: -0.02em; line-height: 1.1; font-weight: 600; }
+.h-section { font-family: var(--font-serif); letter-spacing: -0.015em; line-height: 1.18; font-weight: 600; }
+.serif { font-family: var(--font-serif); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+.photo-slot { background: var(--primary-2); }
+.photo-slot-light { background: var(--surface-muted); }
+.grain-navy { background-color: var(--primary); }
+.rule-gold { height: 3px; width: 48px; background: var(--accent); }
+
+/* Scrolling photo strip */
+@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 70s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+.hero-shade { background: linear-gradient(90deg, rgba(6,18,40,.92) 0%, rgba(6,18,40,.78) 38%, rgba(6,18,40,.35) 70%, rgba(6,18,40,.15) 100%); }
+.hero-shade-b { background: linear-gradient(0deg, rgba(6,18,40,.85) 0%, rgba(6,18,40,0) 40%); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
