@@ -17,9 +17,9 @@ import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS, YGIC_2026, YGIC_PHOTOS, phot
 import { formatDate, formatINR } from "@/lib/utils";
 
 const SLIDES: Slide[] = [
-  { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Students share their ideas at YGIC, the best are honoured at the Torchbearer Awards, and mentors help them build what they presented.", href: "/institutions", cta: "How the programme works" },
+  { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Torchbearer Innovate India brings students to the Youth Global Innovation Championship (YGIC), and mentors help them build what they presented.", href: "/institutions", cta: "How the programme works" },
   { photo: photo("ygic-652"), title: "YGIC 2026 winners announced in Kadapa", text: `${YGIC_2026.date} at ${YGIC_2026.venue}, organised by ${YGIC_2026.partners}.`, href: "/ygic#results", cta: "See the results" },
-  { photo: photo("awards-stage"), title: "Torchbearer Awards 2026", text: `Five student innovation projects honoured on ${AWARDS_2026.date} at DPS Miyapur, Hyderabad.`, href: "/awards", cta: "Meet the winners", position: "center 35%" },
+  { photo: photo("awards-stage"), title: "Student projects on stage", text: `Five student innovation projects recognised on ${AWARDS_2026.date} at DPS Miyapur, Hyderabad.`, href: "/awards", cta: "See the projects", position: "center 35%" },
   { photo: photo("ygic-177"), title: "Judged by experts, project by project", text: "Every idea is screened and scored against a published rubric, and every participant gets written feedback.", href: "/ygic/how-it-works", cta: "Rules and judging" },
   { photo: photo("ygic-736"), title: "A complete innovation kit for institutions", text: "Invite links, nominations, reports and certificates for schools, colleges and universities.", href: "/institutions", cta: "For institutions" },
 ];
@@ -27,7 +27,7 @@ const SLIDES: Slide[] = [
 const JOURNEY = [
   { t: "Institutions bring students", d: "Register, share an invite link or QR code, and nominate teams.", href: "/institutions", photo: photo("ygic-378") },
   { t: "Ideas are shared at YGIC", d: "Screened, presented on stage and scored by a jury.", href: "/ygic", photo: photo("ygic-073") },
-  { t: "The best are honoured", d: "Winning projects receive the Torchbearer Awards.", href: "/awards", photo: photo("awards-honour") },
+  { t: "The best are recognised", d: "Standout projects are presented on stage.", href: "/awards", photo: photo("awards-honour") },
   { t: "Innovators keep building", d: "Mentoring, a documentary reel and a magazine feature.", href: "/torchbearer-programme", photo: photo("ygic-054") },
 ];
 
@@ -36,8 +36,8 @@ export default async function HomePage() {
   const upcoming = events.filter((e) => ["registration_open", "published", "full"].includes(e.status)).slice(0, 4);
   const news = [
     { date: "2026-12-19", text: `${YGIC_2026.name} held at ${YGIC_2026.venue}: results published`, href: "/ygic#results", isNew: true },
-    { date: "2026-12-06", text: "Torchbearer Awards 2026 covered by Eenadu, Sakshi, Andhra Prabha and others", href: "/media#press", isNew: true },
-    { date: "2026-12-05", text: "Five student projects honoured at the Torchbearer Awards 2026, DPS Miyapur", href: "/awards" },
+    { date: "2026-12-06", text: "Torchbearer 2026 covered by Eenadu, Sakshi, Andhra Prabha and others", href: "/media#press", isNew: true },
+    { date: "2026-12-05", text: "Five student projects recognised at DPS Miyapur", href: "/awards" },
     { date: "2026-12-01", text: "DPS – The Torchbearer documentary series now online", href: "/media#films" },
   ];
 
@@ -55,7 +55,7 @@ export default async function HomePage() {
             <div className="grid gap-4 sm:grid-cols-[180px_1fr] lg:grid-cols-1 xl:grid-cols-[170px_1fr]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-muted"><Image src={photo("ygic-368").src} alt={photo("ygic-368").alt} fill sizes="200px" className="object-cover" /></div>
               <div className="text-sm leading-relaxed text-muted-foreground">
-                <p><span className="font-semibold text-primary">Torchbearer Innovate India</span> is OneGrasp&apos;s innovation programme for schools, colleges and young professionals. It runs as one journey: ideas are shared at the Youth Global Innovation Championship (YGIC), the best are honoured at the Torchbearer Awards, and mentors help innovators build what they presented.</p>
+                <p><span className="font-semibold text-primary">Torchbearer Innovate India</span> is OneGrasp&apos;s innovation programme for schools, colleges and young professionals. Its Youth Global Innovation Championship (YGIC) is where ideas are shared, and mentors then help innovators build what they presented.</p>
                 <p className="mt-2">OneGrasp is based in Hyderabad and the USA and has organised over 500 international conferences across 11 disciplines.</p>
               </div>
             </div>
@@ -122,11 +122,11 @@ export default async function HomePage() {
         <PhotoMarquee photos={YGIC_PHOTOS} label="Photos from YGIC 2026" />
       </section>
 
-      {/* Awards + quote */}
+      {/* Recognition + quote */}
       <Section tone="white" id="awards">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <SectionHeading title="Torchbearer Awards 2026" intro={`${AWARDS_2026.date} · ${AWARDS_2026.venue}`} />
+            <SectionHeading title="Recognised projects, 2026" intro={`${AWARDS_2026.date} · ${AWARDS_2026.venue}`} />
             <table className="mt-5 w-full overflow-hidden rounded-md border border-border text-sm">
               <thead className="bg-primary text-left text-white"><tr><th className="px-3 py-2 font-medium">#</th><th className="px-3 py-2 font-medium">Project</th><th className="px-3 py-2 font-medium">Domain</th></tr></thead>
               <tbody className="divide-y divide-border">
@@ -141,7 +141,7 @@ export default async function HomePage() {
           </div>
           <div>
             <PhotoGrid photos={AWARDS_PHOTOS} columns={2} meta={`${AWARDS_2026.name} · ${AWARDS_2026.date}`} />
-            <div className="mt-4 flex flex-wrap gap-3"><ButtonLink href="/awards" size="sm">About the awards</ButtonLink><ButtonLink href="/media#films" size="sm" variant="outline">Watch the films</ButtonLink></div>
+            <div className="mt-4 flex flex-wrap gap-3"><ButtonLink href="/awards" size="sm">About the projects</ButtonLink><ButtonLink href="/media#films" size="sm" variant="outline">Watch the films</ButtonLink></div>
           </div>
         </div>
       </Section>
@@ -167,7 +167,7 @@ export default async function HomePage() {
       {/* Press */}
       <Section tone="white" id="press">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading title="In the news" intro="Coverage of the Torchbearer Awards 2026 in regional and English dailies, 6 December 2026." />
+          <SectionHeading title="In the news" intro="Coverage of Torchbearer 2026 in regional and English dailies, 6 December 2026." />
           <Link href="/media#press" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Press register <ChevronRight className="size-4" aria-hidden /></Link>
         </div>
         <PressWall items={PRESS} limit={4} className="mt-6" />

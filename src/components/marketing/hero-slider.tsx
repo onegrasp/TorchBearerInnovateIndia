@@ -25,14 +25,14 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children?: R
       <div className="relative h-[640px] sm:h-[600px] lg:h-[620px]">
         {slides.map((sl, n) => (Math.abs(n - i) <= 1 || (i === 0 && n === slides.length - 1) || (i === slides.length - 1 && n === 0)) && (
           <div key={sl.photo.src} aria-hidden={n !== i} className={cn("absolute inset-0 transition-opacity duration-1000", n === i ? "opacity-100" : "opacity-0")}>
-            <Image src={sl.photo.src} alt={n === i ? sl.photo.alt : ""} fill priority={n === 0} sizes="100vw"
+            <Image src={sl.photo.src} alt={n === i ? sl.photo.alt : ""} fill priority={n === 0} sizes="100vw" quality={90}
               className="object-cover" style={{ objectPosition: sl.position ?? "center" }} />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061228]/90 via-[#061228]/55 to-transparent" aria-hidden />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#061228]/90 to-transparent" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061228]/80 via-[#061228]/40 to-transparent" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#061228]/75 to-transparent" aria-hidden />
 
-        <div className="container-page relative flex h-full flex-col justify-end pb-20 sm:pb-24">
+        <div className="container-page relative flex h-full flex-col justify-center pb-20">
           <div key={i} className="max-w-2xl animate-[fadeUp_.7s_ease-out]" aria-live="polite">
             <span className="inline-block rounded-sm bg-accent px-2.5 py-1 text-xs font-semibold text-primary">{i + 1} of {slides.length}</span>
             <h1 className="mt-3 text-[1.85rem] font-semibold leading-tight sm:text-[2.4rem] lg:text-[2.85rem]">{s.title}</h1>

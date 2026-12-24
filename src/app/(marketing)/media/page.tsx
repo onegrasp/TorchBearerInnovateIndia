@@ -14,7 +14,7 @@ export default async function MediaPage() {
   return (
     <>
       <PageHero photo={photo("ygic-652")} crumbs="Media" eyebrow="Media centre" title="Photos, films and press coverage"
-        intro="The official record of YGIC, the Torchbearer Awards and OneGrasp events." />
+        intro="The official record of YGIC, Torchbearer Innovate India and OneGrasp events." />
       <nav aria-label="On this page" className="sticky top-[72px] z-30 border-b border-border bg-white lg:top-[108px]">
         <div className="container-page flex gap-6 overflow-x-auto text-sm font-medium">
           {NAV.map(([h, l]) => <a key={h} href={h} className="whitespace-nowrap border-b-2 border-transparent py-3.5 text-foreground/80 hover:border-accent hover:text-primary">{l}</a>)}
@@ -56,7 +56,7 @@ export default async function MediaPage() {
       </Section>
 
       <Section tone="white" id="press">
-        <SectionHeading eyebrow="Press coverage" title="In the news" intro="Newspaper coverage of the Torchbearer Awards 2026. Select any clipping to read it in full." />
+        <SectionHeading eyebrow="Press coverage" title="In the news" intro="Newspaper coverage of Torchbearer 2026. Select any clipping to read it in full." />
         <PressWall items={PRESS} className="mt-10" />
         <h3 className="serif mt-10 text-2xl font-semibold text-primary">Press register</h3>
         <p className="mt-1 text-sm text-muted-foreground">Every published report, with date, edition and page.</p>

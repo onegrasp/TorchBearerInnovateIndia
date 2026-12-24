@@ -8,25 +8,25 @@ import { PressWall } from "@/components/media/press";
 import { ButtonLink } from "@/components/ui/button";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS } from "@/lib/media";
 
-export const metadata = { title: "Torchbearer Awards" };
+export const metadata = { title: "Recognition" };
 
 export default function AwardsPage() {
   return (
     <>
-      <PageHero photo={AWARDS_PHOTOS[0]} crumbs="Torchbearer Awards" eyebrow="Step 3 of the Torchbearer journey" title="The Torchbearer Awards"
-        intro="Ideas are shared at YGIC. The most impactful are honoured here, judged by a jury against published criteria." />
-      <JourneyStrip current="Torchbearer Awards" />
+      <PageHero photo={AWARDS_PHOTOS[0]} crumbs="Recognition" eyebrow="Step 3 of the Torchbearer journey" title="Recognised projects"
+        intro="Ideas are shared at YGIC. The most impactful are recognised here, judged by a jury against published criteria." />
+      <JourneyStrip current="Recognition" />
 
       <Section tone="white">
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <div>
-            <SectionHeading eyebrow="Edition 2026" title="The Torchbearer Awards 2026" />
+            <SectionHeading eyebrow="Edition 2026" title="Torchbearer 2026" />
             <dl className="mt-8 divide-y divide-border border-y border-border text-sm">
               {[["Date", AWARDS_2026.date], ["Venue", AWARDS_2026.venue], ["Held by", "OneGrasp, in association with DPS Miyapur"], ["Chief guest", AWARDS_2026.chiefGuest]].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[120px_1fr] gap-4 py-3.5"><dt className="font-semibold text-subtle-foreground">{k}</dt><dd className="text-foreground">{v}</dd></div>
               ))}
             </dl>
-            <h3 className="mt-10 font-semibold text-primary">The five award-winning projects</h3>
+            <h3 className="mt-10 font-semibold text-primary">The five recognised projects</h3>
             <table className="mt-3 w-full border border-border text-sm">
               <thead className="bg-surface-muted text-left text-xs uppercase tracking-wider text-subtle-foreground"><tr><th className="px-4 py-2.5 font-semibold">#</th><th className="px-4 py-2.5 font-semibold">Project</th><th className="px-4 py-2.5 font-semibold">Domain</th></tr></thead>
               <tbody className="divide-y divide-border">
@@ -69,18 +69,18 @@ export default function AwardsPage() {
       <Section tone="white">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="Process" title="How awards are decided" />
+            <SectionHeading eyebrow="Process" title="How projects are chosen" />
             <ul className="mt-6 space-y-3 text-muted-foreground">
-              {["Only projects presented through OneGrasp programmes, including YGIC, are considered.", "The jury applies published award criteria for each category.", "Jurors declare conflicts of interest and step aside where needed.", "The final decision and its reasons are recorded."].map((x, i) => (
+              {["Only projects presented through OneGrasp programmes, including YGIC, are considered.", "The jury applies published criteria for each category.", "Jurors declare conflicts of interest and step aside where needed.", "The final decision and its reasons are recorded."].map((x, i) => (
                 <li key={x} className="grid grid-cols-[28px_1fr] gap-2"><span className="serif font-semibold text-accent-strong num">{i + 1}.</span>{x}</li>
               ))}
             </ul>
-            <div className="mt-6"><Disclaimer>Awards are never guaranteed and cannot be bought.</Disclaimer></div>
+            <div className="mt-6"><Disclaimer>Recognition is never guaranteed and cannot be bought.</Disclaimer></div>
           </div>
           <div className="self-start border border-border bg-surface-muted p-7">
             <Award className="size-7 text-accent-strong" aria-hidden />
             <p className="serif mt-3 text-2xl font-semibold text-primary">Every certificate can be verified</p>
-            <p className="mt-2 text-muted-foreground">Each award and participation certificate carries a unique ID. Anyone can check it online.</p>
+            <p className="mt-2 text-muted-foreground">Each certificate carries a unique ID. Anyone can check it online.</p>
             <Link href="/verify" className="mt-5 inline-block font-semibold text-primary underline">Verify a certificate</Link>
           </div>
         </div>

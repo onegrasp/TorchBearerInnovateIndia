@@ -33,7 +33,7 @@ export function AtAGlance({ data }: { data: Announcement }) {
             <div className="relative hidden min-h-full bg-primary md:block">
               <Image src={pic.src} alt={pic.alt} fill sizes="360px" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#061228]/90 via-[#061228]/20 to-transparent" aria-hidden />
-              <p className="absolute inset-x-5 bottom-5 text-xs text-white/80">{pic.caption}, Torchbearer Awards 2026</p>
+              <p className="absolute inset-x-5 bottom-5 text-xs text-white/80">{pic.caption}</p>
             </div>
             <div className="p-6 md:p-8">
               <div className="flex items-start justify-between gap-4">

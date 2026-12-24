@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   partialPrefetching: false,
   poweredByHeader: false,
+  images: { qualities: [75, 90] },
   async headers() {
     return [
       {

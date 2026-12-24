@@ -28,7 +28,7 @@ export const YGIC_2026 = {
 };
 
 export const AWARDS_2026 = {
-  name: "The Torchbearer Awards 2026",
+  name: "Torchbearer Recognition 2026",
   date: "5 December 2026",
   venue: "Delhi Public School, Miyapur (Bowrampet), Hyderabad",
   partner: "In association with DPS Miyapur",
@@ -65,13 +65,13 @@ export const AWARDS_PHOTOS: Photo[] = [
   p("awards/awards-stage", "WhatsApp-Image-2026-12-05-at-8.22.23-PM-7.jpeg", "Award-winning student innovators with the chief guest and DPS leadership on stage", "Winners with the chief guest"),
   p("awards/awards-honour", "WhatsApp-Image-2026-12-05-at-8.22.23-PM-5.jpeg", "A framed honour presented on stage at DPS Miyapur", "Felicitation on stage"),
   p("awards/awards-felicitation", "WhatsApp-Image-2026-12-05-at-8.22.23-PM-2.jpeg", "Guests felicitated on stage in front of the DPS Miyapur and OneGrasp backdrop", "Guests felicitated"),
-  p("awards/awards-trophies", "WhatsApp-Image-2026-12-05-at-8.22.22-PM-8.jpeg", "Five Torchbearer Award trophies with medals and certificates on a table", "The five Torchbearer Award trophies", 1180, 787),
+  p("awards/awards-trophies", "WhatsApp-Image-2026-12-05-at-8.22.22-PM-8.jpeg", "Five Torchbearer Award trophies with medals and certificates on a table", "The five Torchbearer trophies", 1180, 787),
 ];
 
 const yt = (id: string, label: string, title: string, thumb: string): Video => ({ id, label, title, thumb: `/media/video/${thumb}.webp` });
 export const VIDEOS = {
   trailer: yt("diqKBroaeQA", "Trailer", "DPS – The Torchbearer: five projects, one vision", "trailer"),
-  teaser: yt("qqULxVG-gbE", "Teaser", "The Torchbearer Awards 2026 teaser", "teaser"),
+  teaser: yt("qqULxVG-gbE", "Teaser", "The Torchbearer 2026 teaser", "teaser"),
   documentary: yt("s51O3QWV22M", "Full documentary", "DPS – The Torchbearer, the full documentary", "documentary"),
   episodes: [
     yt("p3EFjkECj0s", "Episode 1", "DPS – The Torchbearer, episode 1", "episode-1"),

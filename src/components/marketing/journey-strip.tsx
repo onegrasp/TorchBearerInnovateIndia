@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 const STEPS = [
   { k: "Institutions", d: "Register and bring students", href: "/institutions" },
   { k: "YGIC", d: "Students share their ideas", href: "/ygic" },
-  { k: "Torchbearer Awards", d: "The best are honoured", href: "/awards" },
+  { k: "Recognition", d: "The best are recognised", href: "/awards" },
   { k: "Mentoring", d: "Build what you presented", href: "/torchbearer-programme" },
 ];
 
-/** The single Torchbearer journey, shown on every programme page so YGIC and the awards read as one process. */
+/** The single Torchbearer journey, shown on every programme page so YGIC and recognition read as one process. */
 export function JourneyStrip({ current }: { current?: string }) {
   return (
     <nav aria-label="The Torchbearer journey" className="border-b border-border bg-white">

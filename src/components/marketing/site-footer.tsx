@@ -4,7 +4,7 @@ import { Logo } from "./logo";
 import { SITE } from "@/lib/site";
 
 const COLS = [
-  { title: "Take part", links: [["/ygic", "YGIC championship"], ["/events", "Events calendar"], ["/awards", "Torchbearer Awards"], ["/torchbearer-programme", "Mentoring"], ["/have-an-idea", "I have an idea"], ["/discover-your-idea", "Help me find an idea"]] },
+  { title: "Take part", links: [["/ygic", "YGIC championship"], ["/events", "Events calendar"], ["/ygic/how-it-works", "Application process"], ["/torchbearer-programme", "Torchbearer Programme"], ["/have-an-idea", "I have an idea"], ["/discover-your-idea", "Help me find an idea"]] },
   { title: "Partners", links: [["/institutions", "Schools and colleges"], ["/investors", "Investors and companies"], ["/contact?topic=investors", "Investor enquiry"], ["/contact?topic=institutions", "Institution enquiry"]] },
   { title: "Organisation", links: [["/about", "About and OneGrasp"], ["/media", "Photos, videos and press"], ["/stories", "Stories"], ["/verify", "Verify a certificate"]] },
   { title: "Policies", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/refund-policy", "Refund and cancellation"], ["/safeguarding", "Child safeguarding"]] },
@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div>
           <Logo tone="light" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-            Torchbearer Innovate India is an innovation programme of {SITE.org}, Hyderabad. Students share their ideas at YGIC, the best are honoured at the Torchbearer Awards, and mentors help them keep building.
+            Torchbearer Innovate India is an innovation programme of {SITE.org}, Hyderabad. Students share their ideas at the Youth Global Innovation Championship (YGIC), and mentors help them keep building.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-white/80">
             <li className="flex items-center gap-2.5"><Phone className="size-4 text-accent" aria-hidden /><a href={SITE.phoneHref} className="hover:text-white">{SITE.phone}</a></li>
@@ -42,7 +42,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-5 text-xs text-white/55">
           <p>© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</p>
-          <p>Outcomes such as investment, scholarships, publication and awards depend on evaluation and are never guaranteed.</p>
+          <p>Outcomes such as investment, scholarships, publication and recognition depend on evaluation and are never guaranteed.</p>
         </div>
       </div>
     </footer>

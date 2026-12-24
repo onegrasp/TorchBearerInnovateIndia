@@ -3,7 +3,7 @@ import { photo } from "@/lib/media";
 import { PageHero, Section, SectionHeading, Disclaimer } from "@/components/marketing/blocks";
 import { RegisterButton } from "@/components/registration/registration-modal";
 
-export const metadata = { title: "How YGIC works" };
+export const metadata = { title: "YGIC application process" };
 
 const STAGES = [
   ["Draft", "Create your project in your dashboard. Only you can see it."],
@@ -21,7 +21,7 @@ const STAGES = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHero crumbs="YGIC / How it works" photo={photo("ygic-177")} eyebrow="YGIC" title="How YGIC works" intro="Stages, eligibility and the rules that keep judging fair." />
+      <PageHero crumbs="YGIC / Application process" photo={photo("ygic-177")} eyebrow="YGIC" title="Application process" intro="How to apply, stages, eligibility and the rules that keep judging fair." />
       <JourneyStrip current="YGIC" />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">

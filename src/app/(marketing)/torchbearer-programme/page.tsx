@@ -25,7 +25,7 @@ export default async function ProgrammePage() {
   return (
     <>
       <PageHero crumbs="Torchbearer Programme" photo={photo("awards-stage")} tone="programme" eyebrow="Step 4 of the Torchbearer journey" title="Mentored development"
-        intro="After YGIC and the Torchbearer Awards, innovators who want to keep going get structured help: discovering their strengths, building a product or service, and getting ready to face investors.">
+        intro="After YGIC, innovators who want to keep going get structured help: discovering their strengths, building a product or service, and getting ready to face investors.">
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="#apply" variant="light">How to apply</ButtonLink>
           <ButtonLink href="#components" variant="light">What's included</ButtonLink>

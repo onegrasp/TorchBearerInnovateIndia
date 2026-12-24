@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Award, BadgeCheck, Building2, CalendarDays, Film, Landmark, Newspaper, Trophy, UserRound } from "lucide-react";
+import { BadgeCheck, Building2, CalendarDays, Film, Landmark, Newspaper, Trophy, UserRound } from "lucide-react";
 import { useRegistration } from "@/components/registration/registration-modal";
 
 const REG = [
@@ -11,7 +11,7 @@ const REG = [
 ];
 const LINKS = [
   { href: "/ygic", icon: Trophy, t: "YGIC" },
-  { href: "/awards", icon: Award, t: "Torchbearer Awards" },
+  { href: "/ygic/how-it-works", icon: Trophy, t: "Application process" },
   { href: "/events", icon: CalendarDays, t: "Events calendar" },
   { href: "/media#films", icon: Film, t: "Films" },
   { href: "/media#press", icon: Newspaper, t: "Press coverage" },

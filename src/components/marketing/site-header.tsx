@@ -11,15 +11,19 @@ import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 import { Mail, Phone } from "lucide-react";
 
-const MAIN = [
-  { href: "/ygic", label: "YGIC" },
-  { href: "/awards", label: "Torchbearer Awards" },
-  { href: "/torchbearer-programme", label: "Mentoring" },
+const YGIC_LINKS = [
+  { href: "/ygic", label: "About YGIC" },
+  { href: "/ygic/how-it-works", label: "Application process" },
   { href: "/events", label: "Events" },
+  { href: "/ygic#results", label: "Results" },
+];
+const MAIN = [
   { href: "/institutions", label: "Institutions" },
   { href: "/investors", label: "Investors" },
   { href: "/individuals", label: "Individuals" },
 ];
+const NAV_BOX = "inline-flex h-10 items-center gap-1 rounded-md border-[1.5px] border-primary/30 px-3 text-[0.9rem] font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-muted xl:px-5";
+const NAV_BOX_ON = "border-accent bg-accent-soft hover:border-accent hover:bg-accent-soft";
 const UTILITY = [
   { href: "/about", label: "About" },
   { href: "/media", label: "Media and press" },
@@ -30,12 +34,15 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [reg, setReg] = useState(false);
+  const [ygic, setYgic] = useState(false);
   const regRef = useRef<HTMLDivElement>(null);
+  const ygicRef = useRef<HTMLDivElement>(null);
+  const ygicActive = path.startsWith("/ygic") || path.startsWith("/events");
   const { open } = useRegistration();
 
   useEffect(() => {
-    const onDoc = (e: MouseEvent) => { if (!regRef.current?.contains(e.target as Node)) setReg(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setReg(false); setMenu(false); } };
+    const onDoc = (e: MouseEvent) => { if (!regRef.current?.contains(e.target as Node)) setReg(false); if (!ygicRef.current?.contains(e.target as Node)) setYgic(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setReg(false); setMenu(false); setYgic(false); } };
     document.addEventListener("mousedown", onDoc); document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
   }, []);
@@ -69,7 +76,7 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
     <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--border)]">
       <div className="hidden bg-primary text-white lg:block">
         <div className="container-page flex h-9 items-center justify-between text-[0.78rem] text-white/75">
-          <p>An initiative of <span className="font-semibold text-white">{SITE.org}</span> · {SITE.city}</p>
+          <p>An initiative of <span className="font-semibold text-white">{SITE.org}</span></p>
           <nav aria-label="Secondary" className="flex items-center gap-5">
             {UTILITY.map((l) => <Link key={l.href} href={l.href} className={cn("hover:text-white", path === l.href && "text-white")}>{l.label}</Link>)}
             <span className="h-3.5 w-px bg-white/25" aria-hidden />
@@ -84,11 +91,24 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
       </div>
       <div className="container-page flex h-[72px] items-center justify-between gap-3">
         <Logo />
-        <nav aria-label="Main" className="hidden h-full items-stretch lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-2 lg:flex xl:gap-3">
+          <div ref={ygicRef} className="relative flex">
+            <button type="button" aria-expanded={ygic} aria-controls="ygic-menu" onClick={() => setYgic((v) => !v)}
+              className={cn(NAV_BOX, ygicActive && NAV_BOX_ON)}>
+              YGIC <ChevronDown className="size-4" aria-hidden />
+            </button>
+            {ygic && (
+              <ul id="ygic-menu" className="absolute left-0 top-12 z-50 w-60 rounded-md border border-border bg-white p-1.5 shadow-xl shadow-primary/10">
+                {YGIC_LINKS.map((l) => (
+                  <li key={l.href}><Link href={l.href} onClick={() => setYgic(false)} aria-current={path === l.href ? "page" : undefined}
+                    className="block rounded-md px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-muted">{l.label}</Link></li>
+                ))}
+              </ul>
+            )}
+          </div>
           {MAIN.map((l) => (
             <Link key={l.href} href={l.href} aria-current={path.startsWith(l.href) ? "page" : undefined}
-              className={cn("flex items-center border-b-[3px] border-transparent px-3 text-[0.9rem] font-medium text-foreground/80 hover:text-primary xl:px-4",
-                path.startsWith(l.href) && "border-accent font-semibold text-primary")}>
+              className={cn(NAV_BOX, path.startsWith(l.href) && NAV_BOX_ON)}>
               {l.label}
             </Link>
           ))}
@@ -103,7 +123,7 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
       {menu && (
         <nav id="mobile-menu" aria-label="Mobile" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenu(false); }} className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-border bg-white lg:hidden">
           <div className="container-page grid gap-1 py-4">
-            {[{ href: "/", label: "Home" }, ...MAIN, ...UTILITY].map((l) => (
+            {[{ href: "/", label: "Home" }, ...YGIC_LINKS, ...MAIN, ...UTILITY].map((l) => (
               <Link key={l.href} href={l.href} className="rounded-md px-2 py-3 text-base font-medium text-foreground hover:bg-surface-muted">{l.label}</Link>
             ))}
             <Link href={signedIn ? dashboardHref : "/login"} className="mt-2 rounded-md border border-border px-2 py-3 text-center font-semibold text-primary">

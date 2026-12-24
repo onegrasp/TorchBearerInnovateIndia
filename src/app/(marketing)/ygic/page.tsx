@@ -19,7 +19,7 @@ export default async function YgicPage() {
   return (
     <>
       <PageHero crumbs="YGIC" photo={photo("ygic-378")} eyebrow="Step 2 of the Torchbearer journey" title={<>YGIC: Youth Global Innovation <span className="text-accent">Championship</span></>}
-        intro="Where students share their ideas with a jury, investors and partners. The best go on to the Torchbearer Awards.">
+        intro="Where students share their ideas with a jury, investors and partners. The best are recognised on stage.">
         <div className="flex flex-wrap gap-3"><RegisterButton audience="individual" variant="gold">Register to submit an idea</RegisterButton><ButtonLink href="/ygic/how-it-works" variant="light">Rules, stages and eligibility</ButtonLink></div>
       </PageHero>
       <JourneyStrip current="YGIC" />
