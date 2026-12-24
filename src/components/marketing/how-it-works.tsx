@@ -1,17 +1,12 @@
-import Link from "next/link";
-import { ArrowRight, Building2, Check, Compass, Landmark, Lightbulb } from "lucide-react";
+import { ArrowRight, Building2, Check, Compass, Handshake, Landmark, Lightbulb, Presentation, Trophy, UserRound } from "lucide-react";
 import { RegisterButton } from "@/components/registration/registration-modal";
 import { ButtonLink } from "@/components/ui/button";
 import type { ProgrammePackage } from "@/lib/data/public";
 import { formatINR } from "@/lib/utils";
 
 const STEPS = [
-  ["Register", "Create a free account as an individual, institution or investor."],
-  ["Get your idea ready", "Submit the idea you have, or train with us first to find one."],
-  ["Present at YGIC", "Your project is screened, presented on stage and scored by a jury."],
-  ["Get recognised", "Standout projects are honoured with the Torchbearer Awards."],
-  ["Take it forward", "Investors can ask for an introduction. You decide whether to accept."],
-];
+  ["Register", UserRound], ["Share Idea", Lightbulb], ["Present", Presentation], ["Get Recognised", Trophy], ["Move Forward", Handshake],
+] as const;
 
 const card = "flex flex-col rounded-md border border-border bg-white p-5";
 const icon = "grid size-11 place-items-center rounded-md bg-primary text-accent";
@@ -55,16 +50,22 @@ export function HowItWorks({ pkg }: { pkg: ProgrammePackage | null }) {
           ))}
         </div>
 
-        <h3 className="mt-10 text-lg font-semibold text-primary">How it works</h3>
-        <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {STEPS.map(([t, d], i) => (
-            <li key={t} className="rounded-md border border-border border-t-[3px] border-t-accent bg-white p-4">
-              <span className="text-xs font-semibold text-accent-strong">Step {i + 1}</span>
-              <p className="mt-1 font-semibold text-primary">{t}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-10 rounded-2xl border border-border bg-white px-5 py-9 text-center">
+          <p className="inline-block rounded-full border border-border-strong bg-surface-muted px-4 py-1 text-xs font-semibold text-primary">How it works</p>
+          <h3 className="mt-4 text-2xl font-semibold text-primary sm:text-3xl">A straightforward path</h3>
+          <p className="mt-2 text-muted-foreground">From registration to recognition, it&apos;s easy to get started.</p>
+          {/* Vertical on phones, a connected row from the medium breakpoint. */}
+          <ol className="mt-8 flex flex-col items-center gap-6 md:grid md:grid-cols-5 md:gap-0">
+            {STEPS.map(([label, Icon], i) => (
+              <li key={label} className="relative flex w-full flex-col items-center">
+                {i > 0 && <span aria-hidden className="absolute right-[calc(50%+2.75rem)] top-8 hidden h-px w-[calc(100%-5.5rem)] bg-border-strong md:block" />}
+                <span className="grid size-16 place-items-center rounded-full border border-border-strong bg-surface-muted text-primary"><Icon className="size-7" aria-hidden /></span>
+                <span className="mt-3 text-sm font-semibold text-primary">{label}</span>
+              </li>
+            ))}
+          </ol>
+          <ButtonLink href="/ygic/how-it-works" className="mt-8 rounded-full px-6">Learn more <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+        </div>
 
         <h3 className="mt-10 text-lg font-semibold text-primary">What you get</h3>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -77,10 +78,7 @@ export function HowItWorks({ pkg }: { pkg: ProgrammePackage | null }) {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <p className="text-muted-foreground">Selection, recognition, publication and investment are never guaranteed.</p>
-          <Link href="/ygic/how-it-works" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Full application process <ArrowRight className="size-4" aria-hidden /></Link>
-        </div>
+        <p className="mt-6 text-sm text-muted-foreground">Selection, recognition, publication and investment are never guaranteed.</p>
       </div>
     </section>
   );
