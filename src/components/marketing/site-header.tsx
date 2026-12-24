@@ -92,18 +92,27 @@ export function SiteHeader({ signedIn, dashboardHref }: { signedIn: boolean; das
       <div className="container-page flex h-[72px] items-center justify-between gap-3">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-2 lg:flex xl:gap-3">
-          <div ref={ygicRef} className="relative flex">
-            <button type="button" aria-expanded={ygic} aria-controls="ygic-menu" onClick={() => setYgic((v) => !v)}
+          <div ref={ygicRef} className="relative flex"
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setYgic(true); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") setYgic(false); }}
+            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setYgic(false); }}>
+            <button type="button" aria-expanded={ygic} aria-controls="ygic-menu" onClick={(e) => {
+              // A mouse click keeps the hover-opened menu open; touch and keyboard toggle it.
+              const mouse = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+              setYgic((v) => mouse || !v);
+            }}
               className={cn(NAV_BOX, ygicActive && NAV_BOX_ON)}>
               YGIC <ChevronDown className="size-4" aria-hidden />
             </button>
             {ygic && (
-              <ul id="ygic-menu" className="absolute left-0 top-12 z-50 w-60 rounded-md border border-border bg-white p-1.5 shadow-xl shadow-primary/10">
+              <div className="absolute left-0 top-full z-50 pt-2">
+              <ul id="ygic-menu" className="w-60 rounded-md border border-border bg-white p-1.5 shadow-xl shadow-primary/10">
                 {YGIC_LINKS.map((l) => (
                   <li key={l.href}><Link href={l.href} onClick={() => setYgic(false)} aria-current={path === l.href ? "page" : undefined}
                     className="block rounded-md px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-muted">{l.label}</Link></li>
                 ))}
               </ul>
+              </div>
             )}
           </div>
           {MAIN.map((l) => (
