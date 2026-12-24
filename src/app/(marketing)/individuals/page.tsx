@@ -4,7 +4,11 @@ import { PageHero, Section, SectionHeading } from "@/components/marketing/blocks
 import { RegisterButton } from "@/components/registration/registration-modal";
 import { WHO_CAN_PARTICIPATE } from "@/lib/content";
 
-export const metadata = { title: "For individuals" };
+export const metadata = {
+  title: "Innovation programme for students and founders",
+  description: "Submit your idea to YGIC, or find one. For students, graduates, entrepreneurs, researchers and professionals.",
+  alternates: { canonical: "/individuals" },
+};
 
 export default function IndividualsPage() {
   return (

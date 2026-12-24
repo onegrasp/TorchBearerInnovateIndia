@@ -5,7 +5,11 @@ import { RegisterButton } from "@/components/registration/registration-modal";
 import { INVESTOR_CATEGORIES } from "@/lib/content";
 import { getFaqs } from "@/lib/data/public";
 
-export const metadata = { title: "For investors and companies" };
+export const metadata = {
+  title: "Discover student innovations: for investors",
+  description: "Verified investors and companies review screened projects and request introductions to innovators.",
+  alternates: { canonical: "/investors" },
+};
 
 const PIPELINE = ["Discovered", "Saved", "Introduction requested", "Meeting requested", "Meeting completed", "Due diligence", "Discussion", "Closed or not proceeding"];
 

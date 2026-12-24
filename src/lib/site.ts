@@ -8,4 +8,5 @@ export const SITE = {
   phoneHref: "tel:+918977760443",
   email: "support@onegrasp.com",
   website: "https://onegrasp.com",
+  url: "https://torchbearerinnovateindia.com",
 };

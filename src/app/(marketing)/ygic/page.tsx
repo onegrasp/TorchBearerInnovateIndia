@@ -11,7 +11,11 @@ import { getFaqs, getPublicEvents, getRubric } from "@/lib/data/public";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 
-export const metadata = { title: "YGIC — Youth Global Innovation Championship" };
+export const metadata = {
+  title: "YGIC: Youth Global Innovation Championship",
+  description: "The innovation competition where students present ideas to a jury and investors. Results, rules and registration.",
+  alternates: { canonical: "/ygic" },
+};
 
 export default async function YgicPage() {
   const [events, rubric, faqs] = await Promise.all([getPublicEvents(), getRubric(), getFaqs("ygic")]);

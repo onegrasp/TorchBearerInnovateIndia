@@ -1,7 +1,11 @@
 import { photo } from "@/lib/media";
 import { PageHero, Section, SectionHeading, Figure } from "@/components/marketing/blocks";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About Torchbearer Innovate India by OneGrasp",
+  description: "The OneGrasp initiative that connects student innovators, institutions and investors in India.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (

@@ -28,6 +28,7 @@ const NAV_ICON = "hidden size-4 text-accent-strong group-hover:text-accent xl:bl
 const PILL = "inline-flex h-7 items-center gap-1.5 rounded-full border border-white/25 px-3 font-medium text-white hover:border-white hover:bg-white hover:text-primary";
 const UTILITY = [
   { href: "/about", label: "About" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/media", label: "Media and press" },
   { href: "/contact", label: "Contact" },
 ];

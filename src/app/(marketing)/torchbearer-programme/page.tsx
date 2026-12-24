@@ -9,7 +9,11 @@ import { getActivePackage, getFaqs } from "@/lib/data/public";
 import { getViewer } from "@/lib/auth";
 import { formatINR } from "@/lib/utils";
 
-export const metadata = { title: "Torchbearer Programme" };
+export const metadata = {
+  title: "Torchbearer Programme: innovation training",
+  description: "Optional paid training for students developing an idea: what it includes and how it works.",
+  alternates: { canonical: "/torchbearer-programme" },
+};
 
 const JOURNEY = [
   ["Register", "Create a free individual account."],

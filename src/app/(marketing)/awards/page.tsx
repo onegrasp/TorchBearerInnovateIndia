@@ -8,7 +8,11 @@ import { PressWall } from "@/components/media/press";
 import { ButtonLink } from "@/components/ui/button";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS } from "@/lib/media";
 
-export const metadata = { title: "Recognition" };
+export const metadata = {
+  title: "Student innovation projects recognised in 2026",
+  description: "Five student innovation projects recognised at DPS Miyapur, Hyderabad, with photos and project domains.",
+  alternates: { canonical: "/awards" },
+};
 
 export default function AwardsPage() {
   return (

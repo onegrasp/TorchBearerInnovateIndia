@@ -5,7 +5,11 @@ import { PageHero, Section, SectionHeading } from "@/components/marketing/blocks
 import { RegisterButton } from "@/components/registration/registration-modal";
 import { getFaqs } from "@/lib/data/public";
 
-export const metadata = { title: "For institutions" };
+export const metadata = {
+  title: "Innovation programme for schools and colleges",
+  description: "Register your school, college or university, invite students and track nominations for YGIC.",
+  alternates: { canonical: "/institutions" },
+};
 
 const WORKFLOW = [["Submitted", "You register as the institution's nodal officer."], ["Under review", "OneGrasp checks the institution and your role."], ["Approved", "Your dashboard unlocks invite links, nominations and reports."]];
 

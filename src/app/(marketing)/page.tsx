@@ -8,6 +8,10 @@ import { NewsTicker } from "@/components/marketing/news-ticker";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Magazine } from "@/components/marketing/magazine";
 import { TakePart } from "@/components/marketing/take-part";
+import { LatestBlogs } from "@/components/marketing/latest-blogs";
+import { OnlineCoverage } from "@/components/marketing/online-coverage";
+import { JsonLd } from "@/components/blog/json-ld";
+import { SITE } from "@/lib/site";
 import { AtAGlance } from "@/components/marketing/at-a-glance";
 import { ButtonLink } from "@/components/ui/button";
 import { PhotoMarquee } from "@/components/media/marquee";
@@ -18,6 +22,8 @@ import { getActivePackage, getAnnouncement, getPublicEvents } from "@/lib/data/p
 import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS, YGIC_2026, YGIC_PHOTOS, photo } from "@/lib/media";
 import { formatDate, formatINR } from "@/lib/utils";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 const SLIDES: Slide[] = [
   { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Torchbearer Innovate India brings students to the Youth Global Innovation Championship (YGIC), and mentors help them build what they presented.", href: "/#how-it-works", cta: "How it works" },
@@ -39,6 +45,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, parentOrganization: { "@type": "Organization", name: SITE.legalName, url: SITE.website } }} />
       <HeroSlider slides={SLIDES}><HeroAudienceButtons /></HeroSlider>
       {announcement && <AtAGlance data={announcement} />}
 
@@ -146,6 +153,7 @@ export default async function HomePage() {
           <Link href="/media#press" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Press register <ChevronRight className="size-4" aria-hidden /></Link>
         </div>
         <PressWall items={PRESS} limit={4} className="mt-6" />
+        <OnlineCoverage className="mt-10" />
       </Section>
 
       {/* Mentoring */}
@@ -169,6 +177,8 @@ export default async function HomePage() {
           )}
         </div>
       </Section>
+
+      <LatestBlogs />
 
       <TakePart />
     </>

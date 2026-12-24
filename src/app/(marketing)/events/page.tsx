@@ -8,7 +8,11 @@ import { getPublicEvents } from "@/lib/data/public";
 import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { formatDate, formatINR } from "@/lib/utils";
 
-export const metadata = { title: "2027 events calendar" };
+export const metadata = {
+  title: "Innovation events in Hyderabad: 2027 calendar",
+  description: "Dates and registration for YGIC and student innovation events in Hyderabad.",
+  alternates: { canonical: "/events" },
+};
 
 export default async function EventsPage() {
   const events = await getPublicEvents();

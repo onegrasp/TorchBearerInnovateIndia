@@ -3,7 +3,11 @@ import { photo } from "@/lib/media";
 import { PageHero, Section, SectionHeading, Disclaimer } from "@/components/marketing/blocks";
 import { RegisterButton } from "@/components/registration/registration-modal";
 
-export const metadata = { title: "YGIC application process" };
+export const metadata = {
+  title: "YGIC application process and eligibility",
+  description: "Who can apply to YGIC, the project stages and how judging works.",
+  alternates: { canonical: "/ygic/how-it-works" },
+};
 
 const STAGES = [
   ["Draft", "Create your project in your dashboard. Only you can see it."],

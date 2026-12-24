@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 const COLS = [
   { title: "Take part", links: [["/ygic", "YGIC championship"], ["/events", "Events calendar"], ["/ygic/how-it-works", "Application process"], ["/torchbearer-programme", "Torchbearer Programme"], ["/have-an-idea", "I have an idea"], ["/discover-your-idea", "Help me find an idea"]] },
   { title: "Partners", links: [["/institutions", "Schools and colleges"], ["/investors", "Investors and companies"], ["/contact?topic=investors", "Investor enquiry"], ["/contact?topic=institutions", "Institution enquiry"]] },
-  { title: "Organisation", links: [["/about", "About and OneGrasp"], ["/media", "Photos, videos and press"], ["/#magazine", "Awardees Magazine"], ["/stories", "Stories"], ["/verify", "Verify a certificate"]] },
+  { title: "Organisation", links: [["/about", "About and OneGrasp"], ["/media", "Photos, videos and press"], ["/#magazine", "Awardees Magazine"], ["/blogs", "Blogs"], ["/stories", "Stories"], ["/verify", "Verify a certificate"]] },
   { title: "Policies", links: [["/privacy", "Privacy notice"], ["/terms", "Terms of use"], ["/refund-policy", "Refund and cancellation"], ["/safeguarding", "Child safeguarding"]] },
 ];
 

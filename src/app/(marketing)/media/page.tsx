@@ -1,11 +1,16 @@
 import { PageHero, Section, SectionHeading } from "@/components/marketing/blocks";
+import { OnlineCoverage } from "@/components/marketing/online-coverage";
 import { PhotoGrid } from "@/components/media/gallery";
 import { VideoCard, VideoPlayer } from "@/components/media/video";
 import { PressTable, PressWall } from "@/components/media/press";
 import { getPublicMedia } from "@/lib/data/public";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS, YGIC_2026, YGIC_PHOTOS, photo } from "@/lib/media";
 
-export const metadata = { title: "Photos, videos and press" };
+export const metadata = {
+  title: "YGIC photos, films and press coverage",
+  description: "Photos, documentary films, newspaper clippings and online press releases from Torchbearer Innovate India.",
+  alternates: { canonical: "/media" },
+};
 
 const NAV = [["#photos", "Photo gallery"], ["#films", "Films"], ["#press", "Press coverage"]];
 
@@ -61,6 +66,7 @@ export default async function MediaPage() {
         <h3 className="serif mt-10 text-2xl font-semibold text-primary">Press register</h3>
         <p className="mt-1 text-sm text-muted-foreground">Every published report, with date, edition and page.</p>
         <div className="mt-6"><PressTable items={PRESS} /></div>
+        <OnlineCoverage className="mt-10" />
       </Section>
     </>
   );

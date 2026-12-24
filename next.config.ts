@@ -25,6 +25,19 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   poweredByHeader: false,
   images: { qualities: [75, 90] },
+  // Permanent redirects: one canonical host, and short or commonly guessed addresses.
+  async redirects() {
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "www.torchbearerinnovateindia.com" }], destination: "https://torchbearerinnovateindia.com/:path*", permanent: true },
+      { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/:slug", destination: "/blogs/:slug", permanent: true },
+      { source: "/news", destination: "/media", permanent: true },
+      { source: "/press", destination: "/media", permanent: true },
+      { source: "/gallery", destination: "/media", permanent: true },
+      { source: "/championship", destination: "/ygic", permanent: true },
+      { source: "/programme", destination: "/torchbearer-programme", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
