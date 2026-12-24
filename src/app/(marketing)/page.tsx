@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Check, ChevronRight, Quote } from "lucide-react";
+import { CalendarDays, ChevronRight, Quote } from "lucide-react";
 import { Panel, Section, SectionHeading } from "@/components/marketing/blocks";
 import { HeroSlider, type Slide } from "@/components/marketing/hero-slider";
 import { HeroAudienceButtons } from "@/components/marketing/hero-audience";
 import { NewsTicker } from "@/components/marketing/news-ticker";
+import { HowItWorks } from "@/components/marketing/how-it-works";
+import { TakePart } from "@/components/marketing/take-part";
 import { AtAGlance } from "@/components/marketing/at-a-glance";
 import { ButtonLink } from "@/components/ui/button";
 import { PhotoMarquee } from "@/components/media/marquee";
@@ -12,23 +14,16 @@ import { VideoCard, VideoPlayer } from "@/components/media/video";
 import { PressWall } from "@/components/media/press";
 import { PhotoGrid } from "@/components/media/gallery";
 import { getActivePackage, getAnnouncement, getPublicEvents } from "@/lib/data/public";
-import { EVENT_TYPES, WHO_CAN_PARTICIPATE, labelOf } from "@/lib/content";
+import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS, YGIC_2026, YGIC_PHOTOS, photo } from "@/lib/media";
 import { formatDate, formatINR } from "@/lib/utils";
 
 const SLIDES: Slide[] = [
-  { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Torchbearer Innovate India brings students to the Youth Global Innovation Championship (YGIC), and mentors help them build what they presented.", href: "/institutions", cta: "How the programme works" },
+  { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Torchbearer Innovate India brings students to the Youth Global Innovation Championship (YGIC), and mentors help them build what they presented.", href: "/#how-it-works", cta: "How it works" },
   { photo: photo("ygic-652"), title: "YGIC 2026 winners announced in Kadapa", text: `${YGIC_2026.date} at ${YGIC_2026.venue}, organised by ${YGIC_2026.partners}.`, href: "/ygic#results", cta: "See the results" },
   { photo: photo("awards-stage"), title: "Student projects on stage", text: `Five student innovation projects recognised on ${AWARDS_2026.date} at DPS Miyapur, Hyderabad.`, href: "/awards", cta: "See the projects", position: "center 35%" },
   { photo: photo("ygic-177"), title: "Judged by experts, project by project", text: "Every idea is screened and scored against a published rubric, and every participant gets written feedback.", href: "/ygic/how-it-works", cta: "Rules and judging" },
   { photo: photo("ygic-736"), title: "A complete innovation kit for institutions", text: "Invite links, nominations, reports and certificates for schools, colleges and universities.", href: "/institutions", cta: "For institutions" },
-];
-
-const JOURNEY = [
-  { t: "Institutions bring students", d: "Register, share an invite link or QR code, and nominate teams.", href: "/institutions", photo: photo("ygic-378") },
-  { t: "Ideas are shared at YGIC", d: "Screened, presented on stage and scored by a jury.", href: "/ygic", photo: photo("ygic-073") },
-  { t: "The best are recognised", d: "Standout projects are presented on stage.", href: "/awards", photo: photo("awards-honour") },
-  { t: "Innovators keep building", d: "Mentoring, a documentary reel and a magazine feature.", href: "/torchbearer-programme", photo: photo("ygic-054") },
 ];
 
 export default async function HomePage() {
@@ -46,6 +41,7 @@ export default async function HomePage() {
       <HeroSlider slides={SLIDES}><HeroAudienceButtons /></HeroSlider>
       {announcement && <AtAGlance data={announcement} />}
 
+      <HowItWorks pkg={pkg} />
       <NewsTicker items={news} />
 
       {/* About + notice board + events */}
@@ -87,30 +83,6 @@ export default async function HomePage() {
             ) : <p className="p-4 text-sm text-muted-foreground">The 2027 calendar will be published here.</p>}
           </Panel>
         </div>
-      </Section>
-
-      {/* Journey */}
-      <Section tone="muted">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading title="One journey, from an idea to the stage" intro="A complete innovation kit for institutions, run by OneGrasp from start to finish." />
-          <Link href="/institutions" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">The kit for institutions <ChevronRight className="size-4" aria-hidden /></Link>
-        </div>
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {JOURNEY.map((j, i) => (
-            <li key={j.t}>
-              <Link href={j.href} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-white hover:border-primary">
-                <span className="relative block aspect-[16/10] overflow-hidden bg-surface-muted">
-                  <Image src={j.photo.src} alt={j.photo.alt} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                  <span className="absolute left-0 top-0 bg-primary px-2.5 py-1 text-xs font-semibold text-accent">Step {i + 1}</span>
-                </span>
-                <span className="flex flex-1 flex-col p-4">
-                  <span className="font-semibold text-primary group-hover:underline">{j.t}</span>
-                  <span className="mt-1 text-sm text-muted-foreground">{j.d}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
       </Section>
 
       {/* Photo strip */}
@@ -173,9 +145,9 @@ export default async function HomePage() {
         <PressWall items={PRESS} limit={4} className="mt-6" />
       </Section>
 
-      {/* Mentoring + eligibility */}
+      {/* Mentoring */}
       <Section tone="muted">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="mx-auto max-w-3xl">
           {pkg && (
             <Panel title="Step 4: mentored development" tone="programme" action={<Link href="/torchbearer-programme">Details</Link>}>
               <ul className="divide-y divide-border text-sm">
@@ -192,32 +164,10 @@ export default async function HomePage() {
               </p>
             </Panel>
           )}
-          <Panel title="Who can take part" action={<Link href="/individuals">Eligibility</Link>}>
-            <ul className="grid gap-x-6 text-sm sm:grid-cols-2">
-              {WHO_CAN_PARTICIPATE.map((w) => (
-                <li key={w.group} className="flex gap-2 border-b border-border py-2.5 last:border-0 sm:[&:nth-last-child(2)]:border-0">
-                  <Check className="mt-0.5 size-4 shrink-0 text-accent-strong" aria-hidden />
-                  <span><span className="block font-medium text-foreground">{w.group}</span><span className="text-xs text-muted-foreground">{w.detail}</span></span>
-                </li>
-              ))}
-            </ul>
-          </Panel>
         </div>
       </Section>
 
-      {/* CTA band */}
-      <section className="bg-primary text-white">
-        <div className="container-page flex flex-col items-start justify-between gap-4 py-8 md:flex-row md:items-center">
-          <div>
-            <p className="text-xl font-semibold">Bring the Torchbearer journey to your institution</p>
-            <p className="mt-1 text-sm text-white/75">Registration is free and takes about two minutes.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/register?type=institution" variant="gold">Register your institution <ArrowRight className="size-4" aria-hidden /></ButtonLink>
-            <ButtonLink href="/contact?topic=institutions" variant="light">Talk to us</ButtonLink>
-          </div>
-        </div>
-      </section>
+      <TakePart />
     </>
   );
 }

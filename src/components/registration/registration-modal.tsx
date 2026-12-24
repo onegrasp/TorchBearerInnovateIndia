@@ -5,11 +5,12 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Building2, Landmark, UserRound, X } from "lucide-react";
 import type { Audience } from "@/lib/validation/registration";
 import { RegistrationForm } from "./registration-form";
+import { AudienceTabs } from "./audience-tabs";
 import { AUDIENCE_COPY } from "@/lib/content";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const Ctx = createContext<{ open: (a: Audience) => void }>({ open: () => {} });
+const Ctx = createContext<{ open: (a: Audience) => void; isOpen: boolean }>({ open: () => {}, isOpen: false });
 export const useRegistration = () => useContext(Ctx);
 
 export const AUDIENCE_ICON = { investor: Landmark, institution: Building2, individual: UserRound };
@@ -18,7 +19,7 @@ export function RegistrationProvider({ children }: { children: React.ReactNode }
   const [audience, setAudience] = useState<Audience | null>(null);
   const open = useCallback((a: Audience) => setAudience(a), []);
   return (
-    <Ctx.Provider value={{ open }}>
+    <Ctx.Provider value={{ open, isOpen: !!audience }}>
       {children}
       <Dialog.Root open={!!audience} onOpenChange={(o) => !o && setAudience(null)}>
         <Dialog.Portal>
@@ -36,6 +37,7 @@ export function RegistrationProvider({ children }: { children: React.ReactNode }
                     <X className="size-4" />
                   </Dialog.Close>
                 </div>
+                <div className="mb-5"><AudienceTabs value={audience} onChange={setAudience} /></div>
                 <RegistrationForm key={audience} audience={audience} onDone={() => setAudience(null)} compact />
               </>
             )}

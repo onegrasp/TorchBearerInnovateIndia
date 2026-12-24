@@ -22,7 +22,7 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children?: R
   return (
     <section aria-roledescription="carousel" aria-label="Highlights" className="relative isolate overflow-hidden bg-primary text-white"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative h-[640px] sm:h-[600px] lg:h-[500px]">
+      <div className="relative h-[640px] sm:h-[600px] lg:h-[550px]">
         {slides.map((sl, n) => (Math.abs(n - i) <= 1 || (i === 0 && n === slides.length - 1) || (i === slides.length - 1 && n === 0)) && (
           <div key={sl.photo.src} aria-hidden={n !== i} className={cn("absolute inset-0 transition-opacity duration-1000", n === i ? "opacity-100" : "opacity-0")}>
             <Image src={sl.photo.src} alt={n === i ? sl.photo.alt : ""} fill priority={n === 0} sizes="100vw" quality={90}
