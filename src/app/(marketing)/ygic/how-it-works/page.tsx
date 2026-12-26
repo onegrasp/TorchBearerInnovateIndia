@@ -1,7 +1,7 @@
 import { JourneyStrip } from "@/components/marketing/journey-strip";
 import { photo } from "@/lib/media";
 import { PageHero, Section, SectionHeading, Disclaimer } from "@/components/marketing/blocks";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 
 export const metadata = {
   title: "YGIC application process and eligibility",

@@ -1,6 +1,6 @@
 import { photo } from "@/lib/media";
 import { PageHero, Section, SectionHeading, Disclaimer } from "@/components/marketing/blocks";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 

@@ -5,20 +5,19 @@ import { Panel, Section, SectionHeading } from "@/components/marketing/blocks";
 import { HeroSlider, type Slide } from "@/components/marketing/hero-slider";
 import { HeroAudienceButtons } from "@/components/marketing/hero-audience";
 import { NewsTicker } from "@/components/marketing/news-ticker";
-import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Magazine } from "@/components/marketing/magazine";
 import { TakePart } from "@/components/marketing/take-part";
 import { LatestBlogs } from "@/components/marketing/latest-blogs";
 import { OnlineCoverage } from "@/components/marketing/online-coverage";
 import { JsonLd } from "@/components/blog/json-ld";
 import { SITE } from "@/lib/site";
-import { AtAGlance } from "@/components/marketing/at-a-glance";
+import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { PhotoMarquee } from "@/components/media/marquee";
 import { VideoCard, VideoPlayer } from "@/components/media/video";
 import { PressWall } from "@/components/media/press";
 import { PhotoGrid } from "@/components/media/gallery";
-import { getActivePackage, getAnnouncement, getPublicEvents } from "@/lib/data/public";
+import { getAnnouncement, getPublicEvents, getPublishedPackage } from "@/lib/data/public";
 import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { AWARDS_2026, AWARDS_PHOTOS, PRESS, VIDEOS, YGIC_2026, YGIC_PHOTOS, photo } from "@/lib/media";
 import { formatDate, formatINR } from "@/lib/utils";
@@ -26,15 +25,25 @@ import { formatDate, formatINR } from "@/lib/utils";
 export const metadata = { alternates: { canonical: "/" } };
 
 const SLIDES: Slide[] = [
-  { photo: photo("ygic-568"), title: "Your ideas can shape India's future", text: "Torchbearer Innovate India brings students to the Youth Global Innovation Championship (YGIC), and mentors help them build what they presented.", href: "/#how-it-works", cta: "How it works" },
+  { photo: photo("ygic-568"), title: "Have an idea? Present it, get feedback and build it", text: "Torchbearer Innovate India is OneGrasp's platform for students and young innovators. Present your idea at the Youth Global Innovation Championship (YGIC).", href: "/#start", cta: "Which option is mine?" },
   { photo: photo("ygic-652"), title: "YGIC 2026 winners announced in Kadapa", text: `${YGIC_2026.date} at ${YGIC_2026.venue}, organised by ${YGIC_2026.partners}.`, href: "/ygic#results", cta: "See the results" },
   { photo: photo("awards-stage"), title: "Student projects on stage", text: `Five student innovation projects recognised on ${AWARDS_2026.date} at DPS Miyapur, Hyderabad.`, href: "/awards", cta: "See the projects", position: "center 35%" },
   { photo: photo("ygic-177"), title: "Judged by experts, project by project", text: "Every idea is screened and scored against a published rubric, and every participant gets written feedback.", href: "/ygic/how-it-works", cta: "Rules and judging" },
   { photo: photo("ygic-736"), title: "A complete innovation kit for institutions", text: "Invite links, nominations, reports and certificates for schools, colleges and universities.", href: "/institutions", cta: "For institutions" },
 ];
 
+const STEPS = [
+  ["Register", "Create your account on one short form."],
+  ["Share your idea", "Describe the problem and how you would solve it. No idea yet? We help you find one."],
+  ["Present at YGIC", "Shortlisted ideas are presented to a jury."],
+  ["Get feedback and keep building", "Every participant gets written feedback. Standout projects are recognised."],
+] as const;
+
+const more = "font-semibold text-primary underline underline-offset-4";
+const h2 = "text-2xl font-semibold text-primary";
+
 export default async function HomePage() {
-  const [pkg, events, announcement] = await Promise.all([getActivePackage(), getPublicEvents(), getAnnouncement()]);
+  const [pkg, events, announcement] = await Promise.all([getPublishedPackage(), getPublicEvents(), getAnnouncement()]);
   const upcoming = events.filter((e) => ["registration_open", "published", "full"].includes(e.status)).slice(0, 4);
   const news = [
     { date: "2026-12-19", text: `${YGIC_2026.name} held at ${YGIC_2026.venue}: results published`, href: "/ygic#results", isNew: true },
@@ -43,14 +52,70 @@ export default async function HomePage() {
     { date: "2026-12-01", text: "DPS – The Torchbearer documentary series now online", href: "/media#films" },
   ];
 
+  const fee = pkg ? formatINR(pkg.fee_paise) : null;
+
+  const paths = [
+    { who: "I have an idea", what: "Enter it in the Youth Global Innovation Championship (YGIC).", cost: "No fee to enter. You never have to buy the training.",
+      action: <RegisterButton audience="individual">Register and submit</RegisterButton>, more: "/ygic/how-it-works" },
+    { who: "I don't have an idea yet", what: "Join the Torchbearer Programme: training and mentoring to find and build one.", cost: fee ? `${fee} per student, including GST.` : "Paid programme. The fee is shown before you pay.",
+      action: <RegisterButton audience="individual">Register for training</RegisterButton>, more: "/torchbearer-programme" },
+    { who: "I run a school or college", what: "Host YGIC and bring your students to it.", cost: "A hosting fee applies. It is shown before you pay.",
+      action: <RegisterButton audience="institution">Register institution</RegisterButton>, more: "/institutions" },
+    { who: "I am an investor", what: "See screened student projects and ask to meet the teams.", cost: "A participation fee applies. It is shown before you pay.",
+      action: <RegisterButton audience="investor">Register as investor</RegisterButton>, more: "/investors" },
+  ];
+  const faqs: [string, string][] = [
+    ["What is Torchbearer Innovate India?", "A platform by OneGrasp, Hyderabad, where students and innovators present ideas, get feedback and get help building them. The championship inside it is called YGIC."],
+    ["Who can take part?", "School students from Class 6, ITI, diploma and college students, graduates, researchers, faculty, founders and working professionals."],
+    ["Do I have to pay to enter YGIC?", "No. The paid training is optional."],
+    ["I am under 18. Can I register?", "Yes. A parent or guardian must give consent before you submit an idea or book an event."],
+    ["Are prizes or investment guaranteed?", "No. Selection, recognition, publication and investment depend on evaluation and are never guaranteed."],
+  ];
+
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Organization", name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, parentOrganization: { "@type": "Organization", name: SITE.legalName, url: SITE.website } }} />
       <HeroSlider slides={SLIDES}><HeroAudienceButtons /></HeroSlider>
-      {announcement && <AtAGlance data={announcement} />}
+      {announcement && (
+        <div className="border-b border-border bg-surface-warm">
+          <p className="container-page py-3 text-sm text-foreground">
+            <span className="font-semibold text-primary">{announcement.title}</span>{" "}
+            <Link href={`/register?type=${announcement.cta_audience}`} className={more}>{announcement.cta_label}</Link>
+          </p>
+        </div>
+      )}
 
-      <HowItWorks pkg={pkg} />
       <NewsTicker items={news} />
+
+      <section id="start" aria-labelledby="start-title" className="scroll-mt-24 py-12">
+        <div className="container-page">
+          <h2 id="start-title" className={h2}>Start here: choose what fits you</h2>
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {paths.map((p) => (
+              <li key={p.who} className="grid gap-3 py-5 md:grid-cols-[1fr_2fr_auto] md:items-center md:gap-8">
+                <h3 className="text-lg font-semibold text-primary">{p.who}</h3>
+                <p className="text-muted-foreground">{p.what} <span className="text-foreground">{p.cost}</span> <Link href={p.more} className={more} aria-label={`Details: ${p.who}`}>Details</Link></p>
+                <div className="md:w-56 [&>a]:w-full">{p.action}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 bg-surface-muted py-12">
+        <div className="container-page">
+          <h2 id="how-title" className={h2}>How it works</h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="border-t-2 border-primary pt-3">
+                <h3 className="font-semibold text-primary">{i + 1}. {title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
 
       {/* About + notice board + events */}
       <Section tone="white">
@@ -160,7 +225,7 @@ export default async function HomePage() {
       <Section tone="muted">
         <div className="mx-auto max-w-3xl">
           {pkg && (
-            <Panel title="Step 4: mentored development" tone="programme" action={<Link href="/torchbearer-programme">Details</Link>}>
+            <Panel title="What the Torchbearer Programme includes" tone="programme" action={<Link href="/torchbearer-programme">Details</Link>}>
               <ul className="divide-y divide-border text-sm">
                 {pkg.package_components.map((c, i) => (
                   <li key={c.code} className="flex items-center justify-between gap-4 py-2.5">
@@ -179,6 +244,21 @@ export default async function HomePage() {
       </Section>
 
       <LatestBlogs />
+
+      <section aria-labelledby="faq-title" className="bg-surface-muted py-12">
+        <div className="container-page max-w-3xl">
+            <h2 id="faq-title" className={h2}>Common questions</h2>
+            <div className="mt-5 divide-y divide-border border-y border-border">
+              {faqs.map(([q, a]) => (
+                <details key={q} className="py-3">
+                  <summary className="cursor-pointer font-semibold text-primary">{q}</summary>
+                  <p className="mt-2 text-sm text-muted-foreground">{a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-muted-foreground">Still unsure? Call <a href={SITE.phoneHref} className={more}>{SITE.phone}</a> or write to <a href={`mailto:${SITE.email}`} className={more}>{SITE.email}</a>.</p>
+        </div>
+      </section>
 
       <TakePart />
     </>

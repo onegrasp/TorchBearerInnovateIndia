@@ -5,7 +5,7 @@ import { PageHero, Section, SectionHeading, Disclaimer, Figure } from "@/compone
 import { PhotoGrid } from "@/components/media/gallery";
 import { YGIC_2026, YGIC_PHOTOS } from "@/lib/media";
 import { formatINR } from "@/lib/utils";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { getFaqs, getPublicEvents, getRubric } from "@/lib/data/public";
 import { formatDate } from "@/lib/utils";

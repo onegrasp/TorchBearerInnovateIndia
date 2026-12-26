@@ -11,7 +11,7 @@ export async function updateIndividualProfile(_prev: R, fd: FormData): Promise<R
   const viewer = await requireViewer();
   const s = z.object({
     full_name: z.string().trim().min(2).max(120), mobile: z.string().trim().regex(/^\+[0-9]{8,15}$/, "Mobile must include the country code"),
-    district: z.string().trim().max(80), city: z.string().trim().max(80), course_or_designation: z.string().trim().max(120), discipline: z.string().trim().max(120),
+    state: z.string().trim().max(80), district: z.string().trim().max(80), city: z.string().trim().max(80), course_or_designation: z.string().trim().max(120), discipline: z.string().trim().max(120),
   }).safeParse({ ...Object.fromEntries(fd), mobile: String(fd.get("mobile") ?? "").replace(/[\s-]/g, "") });
   if (!s.success) return { ok: false, message: s.error.issues[0].message };
   const supabase = await createClient();

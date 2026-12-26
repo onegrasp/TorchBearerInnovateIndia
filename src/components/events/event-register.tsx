@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Loader2, Ticket } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Notice } from "@/components/ui/card";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { registerForEvent } from "@/server/actions/events";
 
 export function EventRegister({ eventId, slug, open, signedIn, existingStatus }: { eventId: string; slug: string; open: boolean; signedIn: boolean; existingStatus?: string | null }) {

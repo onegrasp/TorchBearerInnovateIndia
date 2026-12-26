@@ -1,7 +1,7 @@
 import { photo } from "@/lib/media";
 import { Check, Lock } from "lucide-react";
 import { PageHero, Section, SectionHeading, Disclaimer } from "@/components/marketing/blocks";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { INVESTOR_CATEGORIES } from "@/lib/content";
 import { getFaqs } from "@/lib/data/public";
 

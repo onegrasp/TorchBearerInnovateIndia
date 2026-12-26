@@ -43,7 +43,7 @@ export const institutionSchema = z.object({
   website: z.string().trim().max(200).optional().default(""),
   proof_details: z.string().trim().max(500).optional().default(""),
   principal_name: z.string().trim().min(2, "Enter the principal or director's name"),
-  designation: z.string().trim().min(2, "Enter your designation"),
+  designation: z.string().trim().max(120).optional().default(""),
   official_email: z.string().trim().toLowerCase().email("Enter the institution's official email"),
   student_strength_band: z.string().optional().default(""),
   departments: z.array(z.string()).max(30).default([]),
@@ -63,8 +63,8 @@ export const individualSchema = z.object({
     const d = new Date(v); const now = new Date();
     return !Number.isNaN(d.getTime()) && d < now && d.getFullYear() > now.getFullYear() - 100;
   }, "Enter your date of birth"),
-  state: z.string().trim().min(2, "Choose your state"),
-  district: z.string().trim().min(2, "Enter your district"),
+  state: z.string().trim().max(80).optional().default(""),
+  district: z.string().trim().max(80).optional().default(""),
   city: z.string().trim().max(80).optional().default(""),
   institution_id: z.string().uuid().optional().or(z.literal("")).default(""),
   invite_code: z.string().trim().max(12).optional().default(""),

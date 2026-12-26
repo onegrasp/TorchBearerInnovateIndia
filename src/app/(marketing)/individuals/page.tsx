@@ -1,7 +1,7 @@
 import { photo } from "@/lib/media";
 import { Check } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/marketing/blocks";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { WHO_CAN_PARTICIPATE } from "@/lib/content";
 
 export const metadata = {

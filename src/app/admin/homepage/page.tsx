@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Announcement } from "@/lib/data/public";
 import { saveAnnouncement } from "@/server/actions/admin";
 
-export const metadata = { title: "Homepage card" };
+export const metadata = { title: "Homepage announcement" };
 
 export default async function HomepageCardPage() {
   await requireStaff("content.manage");
@@ -16,7 +16,7 @@ export default async function HomepageCardPage() {
   const label = "grid gap-1.5 text-sm font-semibold text-foreground";
   return (
     <>
-      <PageTitle title="Homepage card" description="The at-a-glance card that opens on the homepage a few seconds after a visitor arrives. It shows once per visit." />
+      <PageTitle title="Homepage announcement" description="A one-line announcement shown under the top photo on the homepage. It uses the title and the button label and account type." />
       <Card>
         <CardHeader title="Card content" description={data?.updated_at ? `Last saved ${new Date(data.updated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}` : "Not saved yet"} />
         <CardBody>

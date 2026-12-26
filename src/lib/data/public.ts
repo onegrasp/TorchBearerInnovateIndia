@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type PackageComponent = { code: string; name: string; stated_value_paise: number; summary: string | null; includes: string[]; terms_note: string | null; sort: number };
@@ -14,7 +15,7 @@ export async function getActivePackage(): Promise<ProgrammePackage | null> {
 
 export type PublicEvent = { id: string; slug: string; name: string; event_type: string; is_ygic: boolean; summary: string | null; starts_at: string | null; ends_at: string | null; venue_name: string | null; city: string | null; status: string; capacity: number | null; fee_paise: number; eligible_audiences: string[]; registration_closes_at: string | null };
 
-export async function getPublicEvents(): Promise<PublicEvent[]> {
+async function readPublicEvents(): Promise<PublicEvent[]> {
   const { data } = await createPublicClient().from("events")
     .select("id, slug, name, event_type, is_ygic, summary, starts_at, ends_at, venue_name, city, status, capacity, fee_paise, eligible_audiences, registration_closes_at")
     .order("starts_at", { ascending: true, nullsFirst: false });
@@ -23,7 +24,7 @@ export async function getPublicEvents(): Promise<PublicEvent[]> {
 
 export type Announcement = { enabled: boolean; delay_seconds: number; eyebrow: string; title: string; body: string; highlights: string[]; cta_label: string; cta_audience: "individual" | "institution" | "investor" };
 
-export async function getAnnouncement(): Promise<Announcement | null> {
+async function readAnnouncement(): Promise<Announcement | null> {
   const { data } = await createPublicClient().from("site_settings").select("value").eq("key", "announcement").maybeSingle();
   const v = data?.value as Announcement | undefined;
   return v?.enabled ? v : null;
@@ -47,3 +48,9 @@ export async function getPublicMedia(collection?: string) {
   const { data } = await q;
   return data ?? [];
 }
+
+// Public pages reuse these for a minute, so visitors don't wait on the database. Payments always use getActivePackage().
+const MINUTE = { revalidate: 60 };
+export const getPublicEvents = unstable_cache(readPublicEvents, ["public-events"], MINUTE);
+export const getAnnouncement = unstable_cache(readAnnouncement, ["announcement"], MINUTE);
+export const getPublishedPackage = unstable_cache(getActivePackage, ["published-package"], MINUTE);

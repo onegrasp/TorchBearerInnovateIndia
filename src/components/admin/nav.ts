@@ -10,7 +10,7 @@ const ALL: (NavItem & { perm?: string })[] = [
   { href: "/admin/projects", label: "YGIC projects and judging", perm: "projects.read_all" },
   { href: "/admin/programme", label: "Torchbearer Programme", perm: "programme.manage" },
   { href: "/admin/payments", label: "Payments and refunds", perm: "payments.manage" },
-  { href: "/admin/homepage", label: "Homepage card", perm: "content.manage" },
+  { href: "/admin/homepage", label: "Homepage announcement", perm: "content.manage" },
   { href: "/admin/media", label: "Media library", perm: "media.manage" },
   { href: "/admin/targets", label: "Internal targets", perm: "content.manage" },
   { href: "/admin/support", label: "Support tickets", perm: "support.manage" },

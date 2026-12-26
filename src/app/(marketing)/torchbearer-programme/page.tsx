@@ -3,7 +3,7 @@ import { photo } from "@/lib/media";
 import Link from "next/link";
 import { ArrowRight, Check, Info } from "lucide-react";
 import { PageHero, Section, SectionHeading, Disclaimer, Figure } from "@/components/marketing/blocks";
-import { RegisterButton } from "@/components/registration/registration-modal";
+import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { getActivePackage, getFaqs } from "@/lib/data/public";
 import { getViewer } from "@/lib/auth";

@@ -22,7 +22,7 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children?: R
   return (
     <section aria-roledescription="carousel" aria-label="Highlights" className="relative isolate overflow-hidden bg-primary text-white"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative h-[640px] sm:h-[600px] lg:h-[550px]">
+      <div className="relative h-[760px] sm:h-[680px] lg:h-[640px]">
         {slides.map((sl, n) => (Math.abs(n - i) <= 1 || (i === 0 && n === slides.length - 1) || (i === slides.length - 1 && n === 0)) && (
           <div key={sl.photo.src} aria-hidden={n !== i} className={cn("absolute inset-0 transition-opacity duration-1000", n === i ? "opacity-100" : "opacity-0")}>
             <Image src={sl.photo.src} alt={n === i ? sl.photo.alt : ""} fill priority={n === 0} sizes="100vw" quality={90}
@@ -33,10 +33,19 @@ export function HeroSlider({ slides, children }: { slides: Slide[]; children?: R
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#061228]/75 to-transparent" aria-hidden />
 
         <div className="container-page relative flex h-full flex-col justify-end pb-20">
-          <div key={i} className="max-w-2xl animate-[fadeUp_.7s_ease-out]" aria-live="polite">
-            <span className="inline-block rounded-sm bg-accent px-2.5 py-1 text-xs font-semibold text-primary">{i + 1} of {slides.length}</span>
-            <h1 className="mt-3 text-[1.85rem] font-semibold leading-tight sm:text-[2.4rem] lg:text-[2.85rem]">{s.title}</h1>
-            <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-white/85 sm:text-base">{s.text}</p>
+          {/* The name stays put while the slide captions change under it. */}
+          <h1 className="mb-6">
+            <span className="block text-[2.4rem] font-bold uppercase leading-none tracking-tight sm:text-6xl lg:text-7xl">Torchbearer</span>
+            <span className="mt-2 block text-xl font-normal tracking-wide text-accent sm:text-2xl lg:text-3xl">Innovate India</span>
+          </h1>
+          {/* All captions share one grid cell, so the space fits the longest and nothing above it moves. */}
+          <div className="grid max-w-2xl" aria-live="polite">
+            {slides.map((sl, n) => (
+              <div key={sl.photo.src} aria-hidden={n !== i} className={cn("[grid-area:1/1]", n === i ? "animate-[fadeUp_.7s_ease-out]" : "invisible")}>
+                <h2 className="text-balance text-[1.35rem] font-semibold leading-snug sm:text-[1.7rem]">{sl.title}</h2>
+                <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-white/85 sm:text-base">{sl.text}</p>
+              </div>
+            ))}
           </div>
           {children && <div className="mt-7 max-w-5xl">{children}</div>}
         </div>

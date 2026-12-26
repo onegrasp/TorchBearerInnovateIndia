@@ -22,7 +22,7 @@ export default async function ProfilePage() {
       <PageTitle title="My profile" description={`${labelOf(INDIVIDUAL_CATEGORIES, ind?.category)}${ind?.subcategory ? ` · ${ind.subcategory}` : ""}${ind?.institutions ? ` · ${(ind.institutions as { name: string }).name}` : ""}`} />
       <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <Card><CardHeader title="Your details" description={profile?.email} /><CardBody>
-          <IndividualProfileForm p={{ full_name: profile!.full_name, mobile: profile!.mobile, district: ind?.district, city: ind?.city, course_or_designation: ind?.course_or_designation, discipline: ind?.discipline }} />
+          <IndividualProfileForm p={{ full_name: profile!.full_name, mobile: profile!.mobile, state: ind?.state, district: ind?.district, city: ind?.city, course_or_designation: ind?.course_or_designation, discipline: ind?.discipline }} />
         </CardBody></Card>
         <div className="space-y-6">
           {ind?.is_minor && (

@@ -6,13 +6,14 @@ import { Field, Input } from "@/components/ui/field";
 import { Notice } from "@/components/ui/card";
 import { setConsent, updateIndividualProfile } from "@/server/actions/profile";
 
-export function IndividualProfileForm({ p }: { p: { full_name: string; mobile: string | null; district: string | null; city: string | null; course_or_designation: string | null; discipline: string | null } }) {
+export function IndividualProfileForm({ p }: { p: { full_name: string; mobile: string | null; state: string | null; district: string | null; city: string | null; course_or_designation: string | null; discipline: string | null } }) {
   const [state, action, pending] = useActionState(updateIndividualProfile, null);
   return (
     <form action={action} className="grid gap-4 sm:grid-cols-2">
       {state && <div className="sm:col-span-2"><Notice tone={state.ok ? "success" : "danger"}>{state.message}</Notice></div>}
       <Field id="full_name" label="Full name" required><Input id="full_name" name="full_name" defaultValue={p.full_name} /></Field>
       <Field id="mobile" label="Mobile" required><Input id="mobile" name="mobile" defaultValue={p.mobile ?? ""} /></Field>
+      <Field id="state" label="State"><Input id="state" name="state" defaultValue={p.state ?? ""} /></Field>
       <Field id="district" label="District"><Input id="district" name="district" defaultValue={p.district ?? ""} /></Field>
       <Field id="city" label="City"><Input id="city" name="city" defaultValue={p.city ?? ""} /></Field>
       <Field id="course_or_designation" label="Course, degree or designation"><Input id="course_or_designation" name="course_or_designation" defaultValue={p.course_or_designation ?? ""} /></Field>

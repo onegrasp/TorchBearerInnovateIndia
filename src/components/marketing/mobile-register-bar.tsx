@@ -1,19 +1,14 @@
-"use client";
+import Link from "next/link";
+import { buttonClass } from "@/components/ui/button";
 
-import { RegisterButton } from "@/components/registration/registration-modal";
-
-/** Persistent, accessible register action on small screens (plan 4.1). */
+/** Persistent register action on small screens. */
 export function MobileRegisterBar() {
   return (
     <>
       <div className="h-[72px] lg:hidden" aria-hidden />
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 px-3 py-2.5 backdrop-blur lg:hidden">
-        <p className="sr-only">Register</p>
-        <div className="grid grid-cols-3 gap-2">
-          <RegisterButton audience="institution" variant="primary" className="h-11 px-2 text-xs">Institution</RegisterButton>
-          <RegisterButton audience="investor" variant="outline" className="h-11 px-2 text-xs">Investor</RegisterButton>
-          <RegisterButton audience="individual" variant="outline" className="h-11 px-2 text-xs">Individual</RegisterButton>
-        </div>
+      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-[2fr_1fr] gap-2 border-t border-border bg-white px-3 py-2.5 lg:hidden">
+        <Link href="/register" className={buttonClass("primary", "md")}>Register</Link>
+        <Link href="/login" className={buttonClass("outline", "md")}>Log in</Link>
       </div>
     </>
   );

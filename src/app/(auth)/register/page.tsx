@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Register" };
 
-const TABS = [["individual", "Individual"], ["institution", "Institution"], ["investor", "Investor"]] as const;
+const TABS = [["individual", "Student or individual"], ["institution", "School or college"], ["investor", "Investor"]] as const;
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ type?: string; code?: string }> }) {
   const { type, code } = await searchParams;
@@ -14,8 +14,9 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight text-primary">{AUDIENCE_COPY[audience].title}</h1>
-        <p className="mt-2 text-muted-foreground">{AUDIENCE_COPY[audience].intro}</p>
+        <p className="mt-2 text-muted-foreground">{AUDIENCE_COPY[audience].intro} It takes about two minutes.</p>
       </div>
+      <p className="text-sm font-semibold text-primary">Choose who you are:</p>
       <nav aria-label="Account type" className="grid grid-cols-3 gap-1 rounded-md bg-surface-muted p-1">
         {TABS.map(([v, l]) => (
           <Link key={v} href={`/register?type=${v}`} aria-current={audience === v ? "page" : undefined}

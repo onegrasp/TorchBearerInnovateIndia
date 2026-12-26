@@ -1,32 +1,23 @@
-"use client";
-
-import { useState } from "react";
 import { Briefcase, Building2, FlaskConical, GraduationCap, Handshake, Landmark, Laptop, Rocket, School, UserRound, Users, Wrench } from "lucide-react";
-import { AudienceTabs } from "@/components/registration/audience-tabs";
-import { RegistrationForm } from "@/components/registration/registration-form";
-import { useRegistration } from "@/components/registration/registration-modal";
-import { AUDIENCE_COPY } from "@/lib/content";
-import type { Audience } from "@/lib/validation/registration";
+import { RegisterButton } from "@/components/registration/register-button";
 import { cn } from "@/lib/utils";
 
 const COLUMNS = [
-  { title: "Individuals", icon: UserRound, tone: "bg-[#f4f5fd] border-[#dfe2f5]", items: [
+  { title: "Individuals", audience: "individual" as const, icon: UserRound, tone: "bg-[#f4f5fd] border-[#dfe2f5]", items: [
     ["School students", School], ["ITI and diploma students", Laptop], ["College students and graduates", GraduationCap],
     ["PhD scholars and researchers", FlaskConical], ["Academicians and faculty", Users], ["Aspiring and women entrepreneurs", Rocket],
     ["Working professionals", Briefcase], ["Government employees", Landmark],
   ] },
-  { title: "Institutions", icon: Building2, tone: "bg-[#eef6fd] border-[#d3e6f7]", items: [
+  { title: "Institutions", audience: "institution" as const, icon: Building2, tone: "bg-[#eef6fd] border-[#d3e6f7]", items: [
     ["Schools", School], ["Colleges", GraduationCap], ["Universities", Landmark], ["Polytechnics and ITIs", Wrench],
   ] },
-  { title: "Investors", icon: Handshake, tone: "bg-[#eefaf4] border-[#cfeedd]", items: [
+  { title: "Investors", audience: "investor" as const, icon: Handshake, tone: "bg-[#eefaf4] border-[#cfeedd]", items: [
     ["Companies", Building2], ["Angel investors", UserRound], ["VC and PE firms", Landmark], ["Industry partners", Handshake],
   ] },
 ] as const;
 
-/** "Who can take part" in three columns, followed by one registration form for all three. */
+/** "Who can take part" in three columns, each with its own register button. */
 export function TakePart() {
-  const [audience, setAudience] = useState<Audience>("individual");
-  const { isOpen } = useRegistration();
   return (
     <section id="take-part" aria-labelledby="take-part-title" className="border-t border-border bg-white py-12">
       <div className="container-page">
@@ -37,7 +28,7 @@ export function TakePart() {
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[2fr_1fr_1fr]">
           {COLUMNS.map((c) => (
-            <div key={c.title} className={cn("rounded-2xl border p-6", c.tone)}>
+            <div key={c.title} className={cn("flex flex-col rounded-2xl border p-6", c.tone)}>
               <div className="text-center">
                 <span className="mx-auto grid size-20 place-items-center rounded-full bg-white text-primary shadow-sm"><c.icon className="size-10" aria-hidden /></span>
                 <h3 className="mt-4 inline-block rounded-full bg-primary px-6 py-2 text-lg font-semibold text-white">{c.title}</h3>
@@ -50,18 +41,12 @@ export function TakePart() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-auto pt-6 text-center"><RegisterButton audience={c.audience} /></div>
             </div>
           ))}
         </div>
         <p className="mt-6 text-center font-semibold italic text-primary">Innovate • Collaborate • Grow</p>
 
-        <div id="register-form" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-2xl border border-border bg-white p-6 shadow-[0_20px_40px_-24px_rgba(10,31,68,.4)] sm:p-8">
-          <h3 className="text-xl font-semibold text-primary">{AUDIENCE_COPY[audience].title}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{AUDIENCE_COPY[audience].intro}</p>
-          <div className="my-5"><AudienceTabs value={audience} onChange={setAudience} /></div>
-          {/* Hidden while the popup is open so field ids are never duplicated. */}
-          {!isOpen && <RegistrationForm key={audience} audience={audience} />}
-        </div>
       </div>
     </section>
   );
