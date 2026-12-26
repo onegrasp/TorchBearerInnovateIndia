@@ -8,7 +8,7 @@ export function NewsTicker({ items }: { items: NewsItem[] }) {
   return (
     <div className="border-b border-border bg-surface-warm">
       <div className="container-page flex items-stretch gap-0">
-        <p className="flex shrink-0 items-center bg-programme px-3 text-xs font-semibold uppercase tracking-wider text-white">Latest updates</p>
+        <p className="flex shrink-0 items-center bg-success px-3 text-xs font-semibold uppercase tracking-wider text-white">Latest updates</p>
         <div className="marquee relative min-w-0 flex-1 overflow-hidden py-2.5" role="region" aria-label="Latest updates">
           <ul className="marquee-track gap-10 pl-6 [animation-duration:45s]">
             {loop.map((n, k) => (
