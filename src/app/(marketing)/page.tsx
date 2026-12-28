@@ -7,7 +7,7 @@ import { HeroAudienceButtons } from "@/components/marketing/hero-audience";
 import { NewsTicker } from "@/components/marketing/news-ticker";
 import { Magazine } from "@/components/marketing/magazine";
 import { TakePart } from "@/components/marketing/take-part";
-import { LatestBlogs } from "@/components/marketing/latest-blogs";
+import { TopStories } from "@/components/marketing/latest-blogs";
 import { OnlineCoverage } from "@/components/marketing/online-coverage";
 import { JsonLd } from "@/components/blog/json-ld";
 import { SITE } from "@/lib/site";
@@ -116,6 +116,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+
+      <TopStories />
 
       {/* About + notice board + events */}
       <Section tone="white">
@@ -242,8 +244,6 @@ export default async function HomePage() {
           )}
         </div>
       </Section>
-
-      <LatestBlogs />
 
       <section aria-labelledby="faq-title" className="bg-surface-muted py-12">
         <div className="container-page max-w-3xl">

@@ -41,10 +41,13 @@ According to our press release, about 400 innovation proposals were received. Af
 Guests included MLC M. V. Ramachandra Reddy, former MLC Pochamreddy Subba Reddy, District Industries Centre General Manager Chand Basha and N.V. Engineering College Principal Veera Sudarshan Reddy, along with OneGrasp CEO Sudha Suchitra Reddy and Founder Elias Reddy.
 
 ## What was said
-The speakers stressed modern technology, scientific research and a research mindset among students, and encouraged young innovators to explore how a promising idea could become a venture. OneGrasp's CEO said that young innovators need the right platform, guidance, mentorship and access to opportunities.
+The speakers stressed modern technology, scientific research and a research mindset among students, and encouraged young innovators to explore how a promising idea could become a venture. OneGrasp's CEO said that young innovators need the right platform, guidance, mentorship and access to opportunities, and described the aim as connecting institutions, innovation and industry. Founder Elias Reddy spoke about links between institutions, industry, mentors and investors.
+
+## Beyond this event
+According to the release, OneGrasp's wider work includes student innovation programmes, scientific fairs, innovation challenges, hackathons and industry collaborations, and it plans to keep creating opportunities for students to turn ideas into innovations. To take part, see the [YGIC page](/ygic).
 
 ## Read the coverage
-The press release was published by [ANI News](https://www.aninews.in/news/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions20261223163754/), [The Tribune](https://www.tribuneindia.com/news/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions/) and [Lokmat Times](https://www.lokmattimes.com/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions-a001-w01/), among others.
+The press release was published by [ANI News](https://www.aninews.in/news/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions20261223163754/), [The Tribune](https://www.tribuneindia.com/news/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions/) and [Lokmat Times](https://www.lokmattimes.com/business/onegrasp-champions-young-innovation-in-kadapa-encourages-students-to-transform-ideas-into-real-world-solutions-a001-w01/), among others. See [the full list of links](#coverage).
 
 ## See more
 Browse the [photo gallery](/media#photos), or find out [what YGIC is](/blogs/what-is-ygic-youth-global-innovation-championship) and [when the next events are](/events).`,

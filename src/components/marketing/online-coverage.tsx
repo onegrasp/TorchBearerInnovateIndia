@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { ONLINE_COVERAGE } from "@/content/press";
 
@@ -15,6 +16,7 @@ export function OnlineCoverage({ className }: { className?: string }) {
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-sm"><Link href="/blogs/onegrasp-youth-innovation-programme-kadapa#coverage" className="font-semibold text-primary underline underline-offset-4">Read the story and see all the links</Link></p>
     </div>
   );
 }

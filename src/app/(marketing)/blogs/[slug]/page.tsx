@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CoverageList } from "@/components/blog/coverage-list";
 import { JsonLd } from "@/components/blog/json-ld";
 import { PostBody } from "@/components/blog/post-body";
 import { PostCard } from "@/components/blog/post-card";
@@ -53,6 +54,7 @@ export default async function BlogPost({ params }: Props) {
               <figcaption className="mt-2 text-xs text-subtle-foreground">{img.caption}</figcaption>
             </figure>
             <div className="mt-8"><PostBody body={post.body} /></div>
+            {post.slug === "onegrasp-youth-innovation-programme-kadapa" && <CoverageList />}
             <h2 className="h-section mt-10 text-[1.35rem] text-primary">Common questions</h2>
             <dl className="mt-4 divide-y divide-border border-y border-border">
               {faq.map(([q, a]) => <div key={q} className="py-4"><dt className="font-semibold text-primary">{q}</dt><dd className="mt-1 text-muted-foreground">{a}</dd></div>)}
