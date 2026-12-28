@@ -11,6 +11,10 @@ import { getViewer } from "@/lib/auth";
 import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { formatDateTime, formatINR, humanize } from "@/lib/utils";
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  return { alternates: { canonical: `/events/${(await params).slug}` } };
+}
+
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const pub = createPublicClient();

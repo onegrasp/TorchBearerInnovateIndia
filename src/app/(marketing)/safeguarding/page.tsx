@@ -1,5 +1,5 @@
 import { PolicyPage } from "@/components/marketing/policy-page";
-export const metadata = { title: "Child safeguarding and consent" };
+export const metadata = { title: "Child safeguarding and consent", alternates: { canonical: "/safeguarding" } };
 export default function Page() {
   return <PolicyPage eyebrow="Policies" title="Child safeguarding and consent" sections={[
     { h: "Parent or guardian consent", p: ["Participants under 18 need consent from a parent or guardian before they can register for events or submit to YGIC. The guardian receives a link and can agree or decline."] },

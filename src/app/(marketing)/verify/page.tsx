@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/field";
 import { createPublicClient } from "@/lib/supabase/public";
 import { formatDate, humanize } from "@/lib/utils";
 
-export const metadata = { title: "Verify a certificate" };
+export const metadata = { title: "Verify a certificate", alternates: { canonical: "/verify" } };
 
 export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
   const { code } = await searchParams;

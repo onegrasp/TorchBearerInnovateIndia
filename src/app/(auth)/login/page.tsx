@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/registration/login-form";
 
-export const metadata = { title: "Log in" };
+export const metadata = { title: "Log in", robots: { index: false, follow: true } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;

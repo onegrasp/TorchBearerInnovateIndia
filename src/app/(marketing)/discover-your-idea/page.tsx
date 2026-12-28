@@ -4,7 +4,7 @@ import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 
-export const metadata = { title: "Discover your idea" };
+export const metadata = { title: "Discover your idea", alternates: { canonical: "/discover-your-idea" } };
 
 const STEPS = [
   ["Discover your strengths", "A strengths and interests check to see where you'd thrive."],

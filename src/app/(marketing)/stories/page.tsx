@@ -3,7 +3,7 @@ import { PageHero, Section } from "@/components/marketing/blocks";
 import { EmptyState } from "@/components/ui/card";
 import { BookOpen } from "lucide-react";
 
-export const metadata = { title: "Stories" };
+export const metadata = { title: "Stories", alternates: { canonical: "/stories" } };
 
 export default function StoriesPage() {
   return (

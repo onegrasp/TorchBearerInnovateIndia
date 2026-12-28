@@ -1,7 +1,7 @@
 import { PageHero, Section } from "@/components/marketing/blocks";
 import { ContactForm } from "@/components/marketing/contact-form";
 
-export const metadata = { title: "Contact" };
+export const metadata = { title: "Contact", alternates: { canonical: "/contact" } };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const { topic } = await searchParams;

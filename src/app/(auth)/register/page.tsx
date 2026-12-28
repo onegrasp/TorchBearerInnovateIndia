@@ -3,7 +3,7 @@ import { RegistrationForm } from "@/components/registration/registration-form";
 import { AUDIENCE_COPY } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Register" };
+export const metadata = { title: "Register", alternates: { canonical: "/register" } };
 
 const TABS = [["individual", "Student or individual"], ["institution", "School or college"], ["investor", "Investor"]] as const;
 

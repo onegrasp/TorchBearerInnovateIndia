@@ -5,7 +5,7 @@ import { RegisterButton } from "@/components/registration/register-button";
 import { ButtonLink } from "@/components/ui/button";
 import { getViewer } from "@/lib/auth";
 
-export const metadata = { title: "I have an idea" };
+export const metadata = { title: "I have an idea", alternates: { canonical: "/have-an-idea" } };
 
 const STEPS = ["Create your project", "Choose product or service", "Describe the problem and your proposed solution", "Choose the sector",
   "Select the stage: concept, research, prototype, MVP, pilot or market-ready", "Explain who it's for and the impact", "Say what support you need",

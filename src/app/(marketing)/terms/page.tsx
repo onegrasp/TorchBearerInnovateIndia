@@ -1,5 +1,5 @@
 import { PolicyPage } from "@/components/marketing/policy-page";
-export const metadata = { title: "Terms" };
+export const metadata = { title: "Terms", alternates: { canonical: "/terms" } };
 export default function Page() {
   return <PolicyPage eyebrow="Policies" title="Terms of use" sections={[
     { h: "Using the platform", p: ["Give accurate information, keep your password private, and use the platform only for genuine participation in Torchbearer Innovate India."] },

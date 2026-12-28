@@ -1,5 +1,5 @@
 import { PolicyPage } from "@/components/marketing/policy-page";
-export const metadata = { title: "Privacy notice" };
+export const metadata = { title: "Privacy notice", alternates: { canonical: "/privacy" } };
 export default function Page() {
   return <PolicyPage eyebrow="Policies" title="Privacy notice" sections={[
     { h: "What we collect", p: ["Account details (name, email, mobile), your role-specific profile, the projects you submit, event registrations, programme records and payment records. We collect more details only when a feature needs them."] },
