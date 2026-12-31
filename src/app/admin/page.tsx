@@ -27,7 +27,7 @@ export default async function AdminOverview() {
       </Card>
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-subtle-foreground">Registrations</h2>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <MetricCard label="Individuals" value={formatNumber(o.individuals ?? 0)} hint={`${o.minors_pending_consent ?? 0} minors awaiting guardian consent`} />
+        <MetricCard label="Individuals" value={formatNumber(o.individuals ?? 0)} />
         <MetricCard label="Investors" value={formatNumber(o.investors ?? 0)} hint={`${o.investors_verified ?? 0} verified`} />
         <MetricCard label="Institutions onboarded" value={formatNumber(o.institutions_onboarded ?? 0)} hint={`${o.institutions_directory ?? 0} in directory`} />
         <MetricCard label="Event registrations" value={formatNumber(o.event_registrations ?? 0)} hint={`${o.event_attended ?? 0} attended`} />

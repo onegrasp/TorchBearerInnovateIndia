@@ -16,7 +16,7 @@ export function EventRegister({ eventId, slug, open, signedIn, existingStatus }:
     return (
       <div className="space-y-3">
         <Notice tone="success" title={existingStatus === "waitlisted" ? "You're on the waitlist" : "You're registered"}>Your ticket and QR code are in your dashboard.</Notice>
-        <ButtonLink href="/dashboard/individual/events" variant="outline" className="w-full"><Ticket className="size-4" aria-hidden /> View my ticket</ButtonLink>
+        <ButtonLink href="/dashboard/pass" variant="outline" className="w-full"><Ticket className="size-4" aria-hidden /> View my ticket</ButtonLink>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export function EventRegister({ eventId, slug, open, signedIn, existingStatus }:
           {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Ticket className="size-4" aria-hidden />} Book my place
         </Button>
       )}
-      {result?.ok && <ButtonLink href="/dashboard/individual/events" variant="outline" className="w-full">View my ticket</ButtonLink>}
+      {result?.ok && <ButtonLink href="/dashboard/pass" variant="outline" className="w-full">View my ticket</ButtonLink>}
     </div>
   );
 }

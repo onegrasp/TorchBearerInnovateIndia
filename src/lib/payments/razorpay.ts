@@ -97,6 +97,8 @@ export async function settleOrder(params: { razorpayOrderId: string; razorpayPay
   // Run on every captured delivery so a retry finishes whatever an earlier attempt missed.
   // activate_enrolment is a no-op once active; invoices.order_id is unique.
   if (order.enrolment_id) must(await db.rpc("activate_enrolment", { _enrolment_id: order.enrolment_id, _reason: `payment ${params.razorpayPaymentId} via ${params.via}` }));
+  // Member ID pass, ticket for the chosen month and receipt email. Safe to repeat.
+  if (order.purpose === "event_registration") must(await db.rpc("fulfil_event_order", { _order_id: order.id }));
   const { data: existing } = must(await db.from("invoices").select("id").eq("order_id", order.id).maybeSingle());
   if (!existing) {
     const snap = order.snapshot as { tax_rate_bps?: number; tax_inclusive?: boolean; name?: string };
@@ -109,8 +111,8 @@ export async function settleOrder(params: { razorpayOrderId: string; razorpayPay
     });
     if (error?.code === "23505") return { ok: true }; // a concurrent delivery issued it
     must({ error });
-    const home = { institution_hosting: "/dashboard/institution", investor_participation: "/dashboard/investor" }[order.purpose as string];
-    await db.from("notifications").insert({ user_id: order.user_id, title: "Payment received", body: home ? `Your ${snap.name ?? "fee"} is paid.` : "Your Torchbearer Programme enrolment is now active.", link: home ?? "/dashboard/individual/programme" });
+    const home = order.purpose === "programme_enrolment" ? null : "/dashboard/pass";
+    await db.from("notifications").insert({ user_id: order.user_id, title: "Payment received", body: home ? `${snap.name ?? "Your fee"} is paid. Your ID pass is ready.` : "Your Torchbearer Programme enrolment is now active.", link: home ?? "/dashboard/individual/programme" });
   }
   return { ok: true };
 }

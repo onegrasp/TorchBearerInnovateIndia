@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 const JOURNEY = [
-  ["Register", "Create a free individual account."],
+  ["Register", "Create an individual account and pay the registration fee."],
   ["Apply", "Tell us your goals and where you are today."],
   ["Orientation", "A short suitability conversation, so the programme fits you."],
   ["Recommendation", "You receive the exact inclusions, schedule and terms."],
@@ -46,7 +46,7 @@ export default async function ProgrammePage() {
             <div key={t} className="border-t-2 border-programme pt-5"><p className="text-lg font-semibold text-primary">{t}</p><p className="mt-2 text-muted-foreground">{d}</p></div>
           ))}
         </div>
-        <div className="mt-10"><Disclaimer>The programme is optional. It is never a fee for taking part in YGIC, and not being selected at YGIC never creates a payment.</Disclaimer></div>
+        <div className="mt-10"><Disclaimer>The programme is optional and separate from the registration fee. It is never required for YGIC, and not being selected at YGIC never creates a payment.</Disclaimer></div>
       </Section>
       {pkg && (
         <Section tone="white" id="components">

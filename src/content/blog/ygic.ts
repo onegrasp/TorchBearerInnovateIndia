@@ -11,7 +11,7 @@ export const YGIC_POSTS: Post[] = [
     body: `The Youth Global Innovation Championship, or YGIC, is the event at the centre of Torchbearer Innovate India. It gives students and young innovators a place to explain an idea to people who will question it seriously: a jury, academics, industry representatives and investors.
 
 ## Who can take part
-School students from Class 6 upwards can take part with a parent or guardian's consent. ITI, diploma and college students, graduates, entrepreneurs, researchers, faculty and working professionals are also welcome. You can enter alone or as a team, and a prototype is not compulsory. A clearly explained idea is enough to start.
+School students from Class 6 upwards can take part. ITI, diploma and college students, graduates, entrepreneurs, researchers, faculty and working professionals are also welcome. You can enter alone or as a team, and a prototype is not compulsory. A clearly explained idea is enough to start.
 
 ## What happens to your idea
 You first create a project in your dashboard. It stays private while it is a draft. Once you submit it, the team screens it for eligibility and completeness, and may ask you to clarify something. Eligible projects are evaluated by judges who must declare any conflict of interest. Shortlisted teams are invited to present, and the jury considers recognition against published criteria. The full sequence is on the [application process page](/ygic/how-it-works).
@@ -74,7 +74,7 @@ The current rubric is published on the [YGIC page](/ygic). In general, strong pr
 - Expectations are adjusted for age and stage, so a school concept is not judged like a startup.
 
 ## If you are not selected
-Not being shortlisted costs you nothing and never creates an invoice. Use the feedback to improve the project and try again at a [later event](/events).
+Not being shortlisted never creates a further fee or invoice. Use the feedback to improve the project and try again at a [later event](/events).
 
 ## Prepare well
 Read [how to pitch to a jury](/blogs/how-to-pitch-your-idea-to-a-jury) and [how to build a simple prototype](/blogs/how-to-build-a-low-cost-prototype) before your presentation.`,

@@ -27,7 +27,7 @@ export default async function PaymentsPage() {
             ))}</tbody>
           </table>
         </Card>
-      ) : <EmptyState icon={<Receipt className="size-5" />} title="No payments" body="Registration and most events are free. Programme payments will appear here." />}
+      ) : <EmptyState icon={<Receipt className="size-5" />} title="No payments" body="Your registration and programme payments will appear here." />}
     </>
   );
 }

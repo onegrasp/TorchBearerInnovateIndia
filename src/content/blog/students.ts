@@ -28,7 +28,7 @@ Search for existing products and published projects. If something similar exists
 Do not test anything involving mains electricity, chemicals or medical use without a qualified adult.
 
 ## Take it further
-School students can take part in [YGIC](/blogs/what-is-ygic-youth-global-innovation-championship) with a parent or guardian's consent. Still stuck? Use [Help me find an idea](/discover-your-idea).`,
+School students can take part in [YGIC](/blogs/what-is-ygic-youth-global-innovation-championship). Still stuck? Use [Help me find an idea](/discover-your-idea).`,
   },
   {
     slug: "innovation-ideas-for-engineering-and-college-students",

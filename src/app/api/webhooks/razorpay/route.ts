@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { settleOrder, verifyWebhookSignature } from "@/lib/payments/razorpay";
+import { flushEmailSoon } from "@/lib/email/flush";
 
 /** Razorpay webhook: signature-verified, stored once per event id (idempotent), then reconciled. */
 export async function POST(req: NextRequest) {
@@ -28,5 +29,6 @@ export async function POST(req: NextRequest) {
     await db.from("payment_webhook_events").update({ processing_error: String(e) }).eq("event_id", eventId);
     return NextResponse.json({ status: "error" }, { status: 500 });
   }
+  flushEmailSoon();
   return NextResponse.json({ status: "ok" });
 }

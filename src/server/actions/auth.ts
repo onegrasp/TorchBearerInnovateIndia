@@ -8,6 +8,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { registrationSchema, type RegistrationInput } from "@/lib/validation/registration";
 import { rateLimit } from "@/lib/rate-limit";
 import { homeFor, getViewer } from "@/lib/auth";
+import { flushEmailSoon } from "@/lib/email/flush";
+import { getUpcomingMonths } from "@/lib/access";
 
 export type ActionResult = {
   ok: boolean;
@@ -32,14 +34,28 @@ function flattenErrors(err: z.ZodError) {
 }
 
 export async function registerAccount(input: RegistrationInput): Promise<ActionResult> {
-  const limited = rateLimit(`register:${await clientIp()}`, 8, 10 * 60 * 1000);
+  // Generous per connection: a whole college lab can register from one address.
+  const limited = rateLimit(`register:${await clientIp()}`, 100, 10 * 60 * 1000);
   if (!limited.ok) return { ok: false, message: `Too many attempts. Try again in ${limited.retryInSeconds} seconds.` };
 
   const parsed = registrationSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, message: "Please check the highlighted fields.", fieldErrors: flattenErrors(parsed.error) };
   }
-  const { audience, account, details } = parsed.data;
+  const { audience, account, details, event_id } = parsed.data;
+  const perEmail = rateLimit(`register-email:${account.email}`, 5, 10 * 60 * 1000);
+  if (!perEmail.ok) return { ok: false, message: `Too many attempts. Try again in ${perEmail.retryInSeconds} seconds.` };
+
+  const months = await getUpcomingMonths();
+  if (months.length && !months.some((m) => m.id === event_id)) {
+    return { ok: false, message: "Choose the month you will attend.", fieldErrors: { event_id: "Choose an open month" } };
+  }
+  const taken: ActionResult = { ok: false, message: "An account with this email already exists. Log in instead.", fieldErrors: { "account.email": "This email is already registered" } };
+  const admin = createAdminClient();
+  // Checked before signing up: with email confirmation on, Supabase returns the existing
+  // unconfirmed user for a repeat sign-up, and that account must never be touched.
+  const { data: known } = await admin.from("profiles").select("id").eq("email", account.email).limit(1);
+  if (known?.length) return taken;
 
   const supabase = await createClient();
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
@@ -50,23 +66,27 @@ export async function registerAccount(input: RegistrationInput): Promise<ActionR
   });
   if (error) {
     if (/already registered|already exists/i.test(error.message)) {
-      return { ok: false, message: "An account with this email already exists. Log in instead.", fieldErrors: { "account.email": "This email is already registered" } };
+      return taken;
     }
     return { ok: false, message: error.message };
   }
   const user = data.user;
   if (!user || (user.identities && user.identities.length === 0)) {
-    return { ok: false, message: "An account with this email already exists. Log in instead.", fieldErrors: { "account.email": "This email is already registered" } };
+    return taken;
   }
 
-  const admin = createAdminClient();
   const payload: Record<string, unknown> = { full_name: account.full_name, email: account.email, mobile: account.mobile, ...details };
   const { error: regError } = await admin.rpc("complete_registration", { _user_id: user.id, _audience: audience, _payload: payload });
   if (regError) {
-    await admin.auth.admin.deleteUser(user.id);
+    // Only remove a half-made account, never one that already has a profile.
+    const { data: profile } = await admin.from("profiles").select("id").eq("id", user.id).maybeSingle();
+    if (!profile) await admin.auth.admin.deleteUser(user.id);
     await supabase.auth.signOut();
     return { ok: false, message: "We couldn't finish creating your account. Please try again." };
   }
+
+  if (event_id) await admin.from("profiles").update({ preferred_event_id: event_id }).eq("id", user.id);
+  flushEmailSoon();
 
   if (!data.session) {
     return { ok: true, needsEmailConfirmation: true, message: `We've sent a confirmation link to ${account.email}. Open it to finish signing in.` };

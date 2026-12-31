@@ -31,11 +31,11 @@ export default async function DiscoverPage() {
         <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-center">
           <SectionHeading title="Want structured help along the way?" intro="The Torchbearer Programme is an optional, paid pathway with mentors, training, a psychometric assessment and more. You can also start on your own for free." />
           <div className="flex flex-wrap gap-3">
-            {viewer ? <ButtonLink href="/dashboard/individual">Start in my dashboard</ButtonLink> : <RegisterButton audience="individual">Register free</RegisterButton>}
+            {viewer ? <ButtonLink href="/dashboard/individual">Start in my dashboard</ButtonLink> : <RegisterButton audience="individual">Register</RegisterButton>}
             <ButtonLink href="/torchbearer-programme" variant="outline">About the programme</ButtonLink>
           </div>
         </div>
-        <div className="mt-8"><Disclaimer>Starting the discovery path is free. The programme is never required to take part in YGIC.</Disclaimer></div>
+        <div className="mt-8"><Disclaimer>The discovery path is included in your registration. The programme is never required to take part in YGIC.</Disclaimer></div>
       </Section>
     </>
   );

@@ -20,10 +20,10 @@ Collect one-page proposals. Give written feedback to everyone, not only the stro
 Pair teams with a teacher or industry mentor. Help them speak to real users.
 
 ## On the day
-Publish the rubric in advance, ask judges to declare conflicts, and give certificates of participation as well as recognition. Obtain guardian consent for minors before registration and before photographs.
+Publish the rubric in advance, ask judges to declare conflicts, and give certificates of participation as well as recognition. Ask parents before photographing minors.
 
 ## Hosting with Torchbearer Innovate India
-[Register your institution](/register?type=institution). After approval you get an invite link for students and can track nominations, events and reports. You can then ask about holding YGIC on your campus. Details are on the [institutions page](/institutions).
+[Register your institution](/register?type=institution). Once your registration fee is paid you can enrol students, and after approval you get an invite link. You can then ask about holding YGIC on your campus. Details are on the [institutions page](/institutions).
 
 ## Further reading
 India's [Atal Innovation Mission](https://aim.gov.in/) supports school tinkering labs and is worth checking for your school.`,

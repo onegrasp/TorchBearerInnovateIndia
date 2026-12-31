@@ -29,8 +29,8 @@ export default async function AdminProgramme() {
           <CardBody className="space-y-3">{!pkg.payments_enabled && <Notice tone="warning">Payments stay off until OneGrasp confirms exact deliverables, duration, taxes, publication terms and refund policy.</Notice>}<PaymentsToggle packageId={pkg.id} enabled={pkg.payments_enabled} /></CardBody></Card>
       )}
       {!!fees?.length && (
-        <Card className="mb-6"><CardHeader title="Institution and investor fees" description="Charged per programme, including GST, and shown at the top of their dashboards." />
-          <CardBody className="grid gap-6 md:grid-cols-2">
+        <Card className="mb-6"><CardHeader title="Registration fees" description="Individuals, institutions and investors pay at registration, per monthly programme, GST included." />
+          <CardBody className="grid gap-6 md:grid-cols-3">
             {fees.map((f) => (
               <ActionForm key={f.audience} action={updateParticipationFee.bind(null, f.audience)} submit="Save" className="space-y-2 text-sm">
                 <p className="font-semibold">{f.name}</p>

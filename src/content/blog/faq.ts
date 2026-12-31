@@ -2,18 +2,18 @@
 export const FAQ: Record<string, [question: string, answer: string][]> = {
   "torchbearer-innovate-india-explained": [
     ["Is Torchbearer Innovate India the same as YGIC?", "No. Torchbearer Innovate India is the whole initiative. YGIC, the Youth Global Innovation Championship, is the event within it where ideas are presented and evaluated."],
-    ["Do I need to pay to register?", "Registration is free. The Torchbearer Programme is a separate, optional paid training route, and taking part in YGIC never requires it."],
+    ["Do I need to pay to register?", "There is a registration fee for each monthly programme: ₹2,000 for individuals, including GST. The Torchbearer Programme is a separate, optional training route, and taking part in YGIC never requires it."],
     ["Can someone outside a school or college join?", "Yes. Graduates, entrepreneurs, researchers, faculty, working professionals and government employees can register as individuals."],
   ],
   "onegrasp-youth-innovation-programme-kadapa": [
     ["Where was the programme held?", "In Kadapa, Andhra Pradesh. YGIC 2026 took place at Haritha Hotel on 19 December 2026."],
     ["Who organised it?", "OneGrasp, with PACE Council."],
-    ["Can my institution take part next time?", "Yes. Register your school, college or university, and after approval you can invite students and follow their nominations."],
+    ["Can my institution take part next time?", "Yes. Register your school, college or university, pay the registration fee and enrol your students from your portal."],
   ],
   "what-is-ygic-youth-global-innovation-championship": [
     ["Can I enter YGIC without a prototype?", "Yes. A clear idea is enough to start, and judging takes your age and stage into account."],
-    ["Can school students apply?", "Students from Class 6 can apply with a parent or guardian's consent."],
-    ["Can we apply as a team?", "Yes. Agree each member's role before you submit, and make sure every minor on the team has consent."],
+    ["Can school students apply?", "Students from Class 6 can apply."],
+    ["Can we apply as a team?", "Yes. Agree each member's role before you submit."],
   ],
   "how-ygic-judging-works": [
     ["Will I receive feedback?", "Feedback is released when the process closes, including to projects that are not shortlisted."],
@@ -23,7 +23,7 @@ export const FAQ: Record<string, [question: string, answer: string][]> = {
   "monthly-innovation-events-hyderabad-2027": [
     ["Do I have to attend every month?", "No. Choose the date that suits your project and register for that event."],
     ["Where exactly in Hyderabad are the events?", "The venue for each date is shown on the events page once it is confirmed. Check before you travel."],
-    ["Can students from other cities attend?", "Yes. Plan travel after the venue is confirmed, and minors should arrange consent and an accompanying adult."],
+    ["Can students from other cities attend?", "Yes. Plan travel after the venue is confirmed, and minors should arrange an accompanying adult."],
   ],
   "how-to-pitch-your-idea-to-a-jury": [
     ["How many slides should I use?", "As few as you can. A prototype, photo or single diagram often explains more than a full deck."],
@@ -63,7 +63,7 @@ export const FAQ: Record<string, [question: string, answer: string][]> = {
   "how-schools-and-colleges-can-host-innovation-competitions": [
     ["How many students do we need?", "There is no fixed number for your own challenge. Start with a group your mentors can support well."],
     ["Who approves our institution?", "The Torchbearer Innovate India team reviews registrations before invite links are issued."],
-    ["Is there a charge?", "Registering is free. Hosting YGIC has a fee, shown in your dashboard once your institution is approved, and student training is charged separately."],
+    ["Is there a charge?", "The institution registration fee is ₹30,000, including GST, paid when you register. Students you enrol are not charged, and student training is separate."],
   ],
   "why-innovation-matters-in-school-education": [
     ["Will project work hurt exam results?", "Plan it in limited, regular time slots so that it supports subjects instead of displacing revision."],
@@ -96,7 +96,7 @@ export const FAQ: Record<string, [question: string, answer: string][]> = {
     ["Can another school organise something similar?", "Yes. Register as an institution and speak to the team about an innovation challenge."],
   ],
   "parents-guide-to-student-innovation-competitions": [
-    ["Is my consent really needed?", "Yes, for anyone under 18, before event registration or a YGIC submission."],
+    ["Is my consent needed?", "The platform does not ask for it. Please talk with your child before they register or pay."],
     ["Can I refuse photographs?", "You can say so. Tell the organiser before the event, in writing."],
     ["Do we have to buy the programme to enter?", "No. YGIC never requires paying for the Torchbearer Programme."],
   ],

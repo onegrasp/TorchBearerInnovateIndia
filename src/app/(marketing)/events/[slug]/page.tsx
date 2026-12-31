@@ -8,6 +8,9 @@ import { EventRegister } from "@/components/events/event-register";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/auth";
+import { getFee, getUpcomingMonths, hasAccess } from "@/lib/access";
+import { RegistrationPay } from "@/components/dashboard/registration-pay";
+import { ButtonLink } from "@/components/ui/button";
 import { EVENT_TYPES, labelOf } from "@/lib/content";
 import { formatDateTime, formatINR, humanize } from "@/lib/utils";
 
@@ -26,6 +29,15 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   if (viewer) {
     const { data } = await (await createClient()).from("event_registrations").select("status").eq("event_id", e.id).eq("user_id", viewer.id).maybeSingle();
     existing = data?.status ?? null;
+  }
+  let pay: React.ReactNode = null;
+  if (viewer && viewer.audience !== "staff" && !existing && e.status === "registration_open") {
+    const db = await createClient();
+    const [{ data: seat }, member] = await Promise.all([db.rpc("my_seat", { _event_id: e.id }), hasAccess()]);
+    const month = (await getUpcomingMonths()).find((m) => m.id === e.id);
+    const fee = month && seat !== true ? await getFee(viewer.audience) : null;
+    if (month && fee) pay = <div className="space-y-3"><p className="text-sm font-semibold">Pay {formatINR(fee.amount_paise)} to attend this month</p><RegistrationPay months={[month]} amountPaise={fee.amount_paise} terms={fee.terms_version} open={fee.payments_enabled} /></div>;
+    else if (!member && seat !== true) pay = <ButtonLink href="/dashboard" className="w-full">Pay your registration fee to book</ButtonLink>;
   }
   const agenda = (e.agenda ?? []) as { time?: string; title: string }[];
   const faqs = (e.faqs ?? []) as { q: string; a: string }[];
@@ -63,10 +75,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                   <div className="flex gap-3"><CalendarDays className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">When</dt><dd className="text-muted-foreground">{formatDateTime(e.starts_at)}</dd></div></div>
                   <div className="flex gap-3"><MapPin className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">Where</dt><dd className="text-muted-foreground">{e.venue_name ?? "Venue to be confirmed"}{e.venue_address ? `, ${e.venue_address}` : ""}</dd></div></div>
                   <div className="flex gap-3"><Users className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">Who can attend</dt><dd className="text-muted-foreground">{e.eligible_audiences?.length ? e.eligible_audiences.map(humanize).join(", ") : "Everyone"}{e.capacity ? ` · ${e.capacity} places` : ""}</dd></div></div>
-                  <div className="flex gap-3"><IndianRupee className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">Fee</dt><dd className="text-muted-foreground">{e.fee_paise ? formatINR(e.fee_paise) : "Free"}</dd></div></div>
+                  <div className="flex gap-3"><IndianRupee className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">Fee</dt><dd className="text-muted-foreground">{e.fee_paise ? formatINR(e.fee_paise) : "Included in your registration"}</dd></div></div>
                   {e.registration_closes_at && <div className="flex gap-3"><Clock className="size-4 shrink-0 text-accent-strong" aria-hidden /><div><dt className="font-semibold">Registration closes</dt><dd className="text-muted-foreground">{formatDateTime(e.registration_closes_at)}</dd></div></div>}
                 </dl>
-                <EventRegister eventId={e.id} slug={e.slug} open={e.status === "registration_open"} signedIn={!!viewer} existingStatus={existing} />
+                {pay ?? <EventRegister eventId={e.id} slug={e.slug} open={e.status === "registration_open"} signedIn={!!viewer} existingStatus={existing} />}
               </CardBody>
             </Card>
           </aside>

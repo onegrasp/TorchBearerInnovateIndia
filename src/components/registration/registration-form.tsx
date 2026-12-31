@@ -8,9 +8,9 @@ import type { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, describedBy } from "@/components/ui/field";
 import { Notice } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { INDIVIDUAL_CATEGORIES, INSTITUTION_TYPES, INVESTOR_CATEGORIES, STATES } from "@/lib/content";
-import { accountSchema, individualSchema, institutionSchema, investorSchema, isMinor, type Audience } from "@/lib/validation/registration";
+import { accountSchema, individualSchema, institutionSchema, investorSchema, type Audience } from "@/lib/validation/registration";
 import { registerAccount } from "@/server/actions/auth";
 import { InstitutionCombobox, OTHER } from "./institution-combobox";
 
@@ -22,7 +22,8 @@ function zErrors(err: z.ZodError, prefix = ""): Errors {
 }
 
 /** One short screen per account type. Everything else is collected later, inside the dashboard. */
-export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audience; inviteCode?: string }) {
+export function RegistrationForm({ audience, inviteCode = "", months = [] }: { audience: Audience; inviteCode?: string; months?: { id: string; starts_at: string }[] }) {
+  const [eventId, setEventId] = useState("");
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -32,10 +33,9 @@ export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audi
   const [account, setAccount] = useState({ full_name: "", email: "", mobile: "+91 ", password: "" });
   const [inv, setInv] = useState({ category: "", organisation_name: "", country: "India" });
   const [ins, setIns] = useState({ state: "", institution_type: "", institution_id: "", institution_name: "", district: "", principal_name: "" });
-  const [indv, setIndv] = useState({ category: "", date_of_birth: "", has_idea: "", invite_code: inviteCode, share_with_institution: true, guardian_name: "", guardian_email: "" });
+  const [indv, setIndv] = useState({ category: "", date_of_birth: "", invite_code: inviteCode, share_with_institution: true });
   const [accept, setAccept] = useState(false);
 
-  const minor = audience === "individual" && (indv.category === "school_student" || (!!indv.date_of_birth && isMinor(indv.date_of_birth, indv.category)));
 
   function details() {
     if (audience === "investor") return inv;
@@ -51,13 +51,14 @@ export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audi
     const e: Errors = { ...(a1.success ? {} : zErrors(a1.error, "account.")), ...(a2.success ? {} : zErrors(a2.error, "details.")) };
     if (audience === "institution" && !ins.institution_id) e["details.institution_id"] = "Choose your institution, or “Other”";
     if (!accept) e["consent.accept_terms"] = "Please accept the terms and privacy notice to continue";
+    if (months.length && !eventId) e["event_id"] = "Choose the month you will attend";
     setErrors(e);
     if (Object.keys(e).length) {
       requestAnimationFrame(() => (document.querySelector("[aria-invalid=true]") as HTMLElement | null)?.focus());
       return;
     }
     start(async () => {
-      const res = await registerAccount({ audience, account, details: details(), consent: { accept_terms: true } } as never);
+      const res = await registerAccount({ audience, account, details: details(), consent: { accept_terms: true }, event_id: eventId || undefined } as never);
       if (!res.ok) {
         setMessage(res.message ?? "Something went wrong.");
         if (res.fieldErrors) setErrors(res.fieldErrors);
@@ -87,19 +88,19 @@ export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audi
       {message && <Notice tone="danger">{message}</Notice>}
 
       <div className="grid gap-4 sm:grid-cols-2">
+        {months.length > 0 && (
+          <Field id="event_id" label="Month you will attend" required error={err("event_id")} hint="Fourth Saturday of the month, in Hyderabad." className="sm:col-span-2">
+            <Select id="event_id" value={eventId} onChange={(e) => setEventId(e.target.value)} {...a("event_id")}>
+              <option value="">Choose a month</option>
+              {months.map((m) => <option key={m.id} value={m.id}>{formatDate(m.starts_at, { weekday: "short", day: "numeric", month: "long", year: "numeric" })}</option>)}
+            </Select>
+          </Field>
+        )}
         {audience === "individual" && (<>
           <Field id="details.category" label="I am a" required error={err("details.category")}>
             <Select id="details.category" value={indv.category} onChange={(e) => setIndv({ ...indv, category: e.target.value })} {...a("details.category")}>
               <option value="">Choose one</option>
               {INDIVIDUAL_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-            </Select>
-          </Field>
-          <Field id="details.has_idea" label="Do you have an idea?" required error={err("details.has_idea")}>
-            <Select id="details.has_idea" value={indv.has_idea} onChange={(e) => setIndv({ ...indv, has_idea: e.target.value })} {...a("details.has_idea")}>
-              <option value="">Choose one</option>
-              <option value="yes">Yes, I have one</option>
-              <option value="no">Not yet</option>
-              <option value="exploring">I am exploring</option>
             </Select>
           </Field>
         </>)}
@@ -171,17 +172,6 @@ export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audi
           </Field>
         </>)}
 
-        {minor && (
-          <div className="grid gap-4 rounded-md border border-[#efd9a8] bg-warning-soft/60 p-4 sm:col-span-2 sm:grid-cols-2">
-            <p className="text-sm text-foreground sm:col-span-2">You are under 18, so a parent or guardian needs to agree before you can submit an idea or book an event.</p>
-            <Field id="details.guardian_name" label="Parent or guardian's name" required error={err("details.guardian_name")}>
-              <Input id="details.guardian_name" value={indv.guardian_name} onChange={(e) => setIndv({ ...indv, guardian_name: e.target.value })} {...a("details.guardian_name")} />
-            </Field>
-            <Field id="details.guardian_email" label="Their email" required error={err("details.guardian_email")}>
-              <Input id="details.guardian_email" type="email" value={indv.guardian_email} onChange={(e) => setIndv({ ...indv, guardian_email: e.target.value })} {...a("details.guardian_email")} />
-            </Field>
-          </div>
-        )}
       </div>
 
       {audience === "individual" && indv.invite_code && (
@@ -200,7 +190,7 @@ export function RegistrationForm({ audience, inviteCode = "" }: { audience: Audi
       </div>
 
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Creating your account</> : "Create my account"}
+        {pending ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Creating your account</> : "Register and continue to payment"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">Already registered? <Link href="/login" className="font-semibold text-primary underline">Log in</Link></p>
     </form>

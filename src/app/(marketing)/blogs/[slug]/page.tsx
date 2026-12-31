@@ -61,7 +61,7 @@ export default async function BlogPost({ params }: Props) {
             </dl>
             <div className="mt-10 rounded-md border border-border bg-surface-warm p-5">
               <p className="font-semibold text-primary">Ready to take part?</p>
-              <p className="mt-1 text-sm text-muted-foreground">Registration is free. Selection, awards and funding are never guaranteed.</p>
+              <p className="mt-1 text-sm text-muted-foreground">A registration fee applies. Selection, awards and funding are never guaranteed.</p>
               <div className="mt-4 flex flex-wrap gap-3"><ButtonLink href="/register" size="sm">Register</ButtonLink><ButtonLink href="/events" size="sm" variant="outline">See events</ButtonLink></div>
             </div>
           </div>

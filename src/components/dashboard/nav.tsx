@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Award, Bookmark, Building2, CalendarDays, Compass, CreditCard, FileBarChart, Gavel, GraduationCap, Image as ImageIcon, KanbanSquare,
-  Landmark, LayoutDashboard, LifeBuoy, Lightbulb, Megaphone, QrCode, ScrollText, Search, ShieldCheck, Target, UserRound, Users, type LucideIcon,
+  IdCard, Landmark, LayoutDashboard, LifeBuoy, Lightbulb, Megaphone, QrCode, ScrollText, Search, ShieldCheck, Target, UserPlus, UserRound, Users, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type NavItem = { href: string; label: string; exact?: boolean };
 
 const ICONS: [RegExp, LucideIcon][] = [
-  [/support/, LifeBuoy], [/projects|submissions/i, Lightbulb], [/discover$/, Compass], [/investor\/discover/, Search], [/events/, CalendarDays],
+  [/support/, LifeBuoy], [/pass$/, IdCard], [/enrol/, UserPlus], [/projects|submissions/i, Lightbulb], [/discover$/, Compass], [/investor\/discover/, Search], [/events/, CalendarDays],
   [/programme/, GraduationCap], [/certificates/, Award], [/payments/, CreditCard], [/profile/, UserRound], [/saved/, Bookmark],
   [/pipeline/, KanbanSquare], [/students|individuals/, Users], [/invite/, QrCode], [/reports/, FileBarChart], [/admin\/investors/, Landmark],
   [/institutions/, Building2], [/media/, ImageIcon], [/targets/, Target], [/homepage/, Megaphone], [/users/, ShieldCheck], [/audit/, ScrollText], [/judge/, Gavel],

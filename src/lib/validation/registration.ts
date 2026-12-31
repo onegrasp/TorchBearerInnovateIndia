@@ -16,6 +16,9 @@ export const consentSchema = z.object({
   accept_terms: z.literal(true, { error: "Please accept the terms and privacy notice to continue" }),
 });
 
+/** The monthly YGIC the person is registering for. */
+export const eventChoice = z.string().uuid("Choose the month you will attend");
+
 export const investorSchema = z.object({
   category: z.enum(["indian_company", "mnc", "angel_investor", "venture_capital", "private_equity",
     "international_investor", "corporate_innovation", "industry_partner"], { error: "Choose your investor category" }),
@@ -71,17 +74,8 @@ export const individualSchema = z.object({
   current_organisation: z.string().trim().max(160).optional().default(""),
   course_or_designation: z.string().trim().max(120).optional().default(""),
   discipline: z.string().trim().max(120).optional().default(""),
-  has_idea: z.enum(["yes", "no", "exploring"], { error: "Tell us if you already have an idea" }),
+  has_idea: z.enum(["yes", "no", "exploring"]).default("exploring"),
   share_with_institution: z.boolean().default(false),
-  guardian_name: z.string().trim().max(120).optional().default(""),
-  guardian_relationship: z.string().trim().max(40).optional().default(""),
-  guardian_email: z.string().trim().max(160).optional().default(""),
-  guardian_mobile: z.string().trim().max(20).optional().default(""),
-}).superRefine((v, ctx) => {
-  if (isMinor(v.date_of_birth, v.category)) {
-    if (v.guardian_name.length < 2) ctx.addIssue({ code: "custom", path: ["guardian_name"], message: "Enter your parent or guardian's name" });
-    if (!/^\S+@\S+\.\S+$/.test(v.guardian_email)) ctx.addIssue({ code: "custom", path: ["guardian_email"], message: "Enter your parent or guardian's email so they can give consent" });
-  }
 });
 
 export function isMinor(dob: string, category?: string) {
@@ -93,9 +87,9 @@ export function isMinor(dob: string, category?: string) {
 }
 
 export const registrationSchema = z.discriminatedUnion("audience", [
-  z.object({ audience: z.literal("investor"), account: accountSchema, details: investorSchema, consent: consentSchema }),
-  z.object({ audience: z.literal("institution"), account: accountSchema, details: institutionSchema, consent: consentSchema }),
-  z.object({ audience: z.literal("individual"), account: accountSchema, details: individualSchema, consent: consentSchema }),
+  z.object({ audience: z.literal("investor"), account: accountSchema, details: investorSchema, consent: consentSchema, event_id: eventChoice.optional() }),
+  z.object({ audience: z.literal("institution"), account: accountSchema, details: institutionSchema, consent: consentSchema, event_id: eventChoice.optional() }),
+  z.object({ audience: z.literal("individual"), account: accountSchema, details: individualSchema, consent: consentSchema, event_id: eventChoice.optional() }),
 ]);
 export type RegistrationInput = z.input<typeof registrationSchema>;
 export type Audience = "investor" | "institution" | "individual";

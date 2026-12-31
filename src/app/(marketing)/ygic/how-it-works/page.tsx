@@ -44,7 +44,7 @@ export default function HowItWorks() {
           <div className="space-y-8">
             <div><SectionHeading title="Eligibility" />
               <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
-                <li>School students (Classes 6–12) with a parent or guardian's consent, plus ITI, diploma and college students.</li>
+                <li>School students (Classes 6–12), plus ITI, diploma and college students.</li>
                 <li>Graduates, aspiring and women entrepreneurs, PhD scholars, researchers, academicians and faculty.</li>
                 <li>Working professionals and government employees, in their own categories.</li>
                 <li>Individuals or teams. A prototype is optional; a clear idea is enough to start.</li>

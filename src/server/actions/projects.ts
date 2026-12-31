@@ -51,11 +51,6 @@ async function syncTeam(supabase: Awaited<ReturnType<typeof createClient>>, proj
   if (rows.length) await supabase.from("project_team_members").insert(rows);
 }
 
-async function guardMinorSubmission(supabase: Awaited<ReturnType<typeof createClient>>, uid: string) {
-  const { data } = await supabase.from("individual_profiles").select("is_minor, guardian_consent_status").eq("user_id", uid).maybeSingle();
-  return !(data?.is_minor && data.guardian_consent_status !== "granted");
-}
-
 async function syncInvestorConsent(supabase: Awaited<ReturnType<typeof createClient>>, uid: string, on: boolean) {
   const { data } = await supabase.from("consents").select("id").eq("user_id", uid).eq("consent_type", "investor_visibility").eq("granted", true).is("withdrawn_at", null).maybeSingle();
   if (on && !data) await supabase.from("consents").insert({ user_id: uid, consent_type: "investor_visibility", granted: true });
@@ -67,9 +62,6 @@ export async function createProject(_prev: FormState, fd: FormData): Promise<For
   if (!parsed.success) return { ok: false, message: "Please check the highlighted fields.", fieldErrors: errors(parsed.error) };
   const { team_members, intent, event_id, ...p } = parsed.data;
   const supabase = await createClient();
-  if (intent === "submit" && !(await guardMinorSubmission(supabase, viewer.id))) {
-    return { ok: false, message: "Your parent or guardian needs to give consent before you can submit. You can save a draft now." };
-  }
   const { data: ind } = await supabase.from("individual_profiles").select("institution_id").eq("user_id", viewer.id).maybeSingle();
   const { data, error } = await supabase.from("innovation_projects").insert({
     ...p, owner_id: viewer.id, institution_id: ind?.institution_id ?? null, event_id: event_id || null,
@@ -88,9 +80,6 @@ export async function updateProject(projectId: string, _prev: FormState, fd: For
   if (!parsed.success) return { ok: false, message: "Please check the highlighted fields.", fieldErrors: errors(parsed.error) };
   const { team_members, intent, event_id, ...p } = parsed.data;
   const supabase = await createClient();
-  if (intent === "submit" && !(await guardMinorSubmission(supabase, viewer.id))) {
-    return { ok: false, message: "Your parent or guardian needs to give consent before you can submit." };
-  }
   const { error } = await supabase.from("innovation_projects").update({ ...p, event_id: event_id || null, demo_url: p.demo_url || null }).eq("id", projectId);
   if (error) return { ok: false, message: error.message };
   await syncTeam(supabase, projectId, team_members);

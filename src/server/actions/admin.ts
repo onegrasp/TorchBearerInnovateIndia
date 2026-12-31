@@ -115,10 +115,10 @@ export async function saveEvent(id: string | null, _prev: AdminResult, fd: FormD
 
 export async function checkInTicket(_prev: AdminResult, fd: FormData): Promise<AdminResult> {
   await requireStaff("events.manage");
-  const code = String(fd.get("ticket") ?? "").replace(/^TII-TICKET:/i, "").trim();
+  const code = String(fd.get("ticket") ?? "").replace(/^TII-(TICKET|PASS):/i, "").trim();
   const { data, error } = await (await createClient()).rpc("check_in_ticket", { _ticket_code: code });
   if (error) return fail(error);
-  if (!data?.length) return { ok: false, message: "No valid registration for that ticket." };
+  if (!data?.length) return { ok: false, message: "No valid registration for that ticket, or no booking today for that ID pass." };
   revalidatePath("/admin/events");
   return ok(`Checked in: ${data[0].attendee} · ${data[0].event_name}`);
 }

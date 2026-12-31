@@ -35,6 +35,11 @@ let investor: Awaited<ReturnType<typeof makeUser>>;
 let projectA: string;
 let eventId: string;
 
+async function paid(userId: string, eventId?: string) {
+  const { error } = await admin.from("orders").insert({ user_id: userId, purpose: "event_registration", amount_paise: 200000, status: "paid", receipt: `t_${Math.random().toString(36).slice(2)}`, snapshot: eventId ? { event_id: eventId } : {} });
+  if (error) throw error;
+}
+
 beforeAll(async () => {
   const { data: insts } = await admin.from("institutions").insert([
     { name: `RLS Test College A ${run}`, state: "Telangana", institution_type: "private_college", district: "Hyderabad" },
@@ -45,7 +50,7 @@ beforeAll(async () => {
   await admin.from("institutions").update({ onboarding_status: "approved" }).eq("id", instA);
   studentA = await makeUser("individual", { category: "college_student", institution_id: instA, share_with_institution: true, has_idea: "yes", date_of_birth: "2003-01-01" });
   studentB = await makeUser("individual", { category: "college_student", institution_id: instB, share_with_institution: true, has_idea: "yes", date_of_birth: "2003-01-01" });
-  minor = await makeUser("individual", { category: "school_student", subcategory: "Class 9-10", guardian_name: "Parent", guardian_email: "parent@test.local", has_idea: "no" });
+  minor = await makeUser("individual", { category: "school_student", subcategory: "Class 9-10", has_idea: "no" });
   investor = await makeUser("investor", { category: "angel_investor", country: "India", organisation_name: "Test Angels", investment_range: "₹10L–₹50L" });
 
   const { data: p, error } = await studentA.client.from("innovation_projects").insert({
@@ -121,15 +126,43 @@ describe("individuals", () => {
     const { error: e2 } = await studentA.client.from("orders").insert({ user_id: studentA.id, purpose: "programme_enrolment", amount_paise: 100, receipt: "x" });
     expect(e2).not.toBeNull();
   });
-  it("a minor without guardian consent cannot register for events", async () => {
-    const { error } = await minor.client.rpc("register_for_event", { _event_id: eventId });
-    expect(error?.message).toMatch(/guardian/i);
+  it("cannot book an event before paying the registration fee", async () => {
+    const { error } = await studentA.client.rpc("register_for_event", { _event_id: eventId });
+    expect(error?.message).toMatch(/registration fee/i);
+  });
+  it("cannot issue themselves a pass or enrol anyone", async () => {
+    const { error: e2 } = await studentA.client.rpc("issue_member_pass", { _user_id: studentA.id });
+    expect(e2).not.toBeNull();
+    const { error: e3 } = await studentA.client.rpc("enrol_student", { _officer: studentA.id, _user_id: studentB.id, _payload: {} });
+    expect(e3).not.toBeNull();
   });
   it("capacity is enforced with a waitlist", async () => {
+    // Both have paid a registration fee, though not for this particular event.
+    for (const s of [studentA, studentB]) await paid(s.id);
     const r1 = await studentA.client.rpc("register_for_event", { _event_id: eventId });
     const r2 = await studentB.client.rpc("register_for_event", { _event_id: eventId });
     expect(r1.data[0].status).toBe("registered");
     expect(r2.data[0].status).toBe("waitlisted");
+  });
+});
+
+describe("monthly YGIC", () => {
+  it("needs a payment for that month", async () => {
+    const month = async (n: string) => (await admin.from("events").insert({ slug: `rls-test-${run}-${n}`, name: n, event_type: "ygic_flagship", is_ygic: true, status: "registration_open" }).select("id").single()).data!.id as string;
+    const paidFor = await month("a"), other = await month("b");
+    await paid(studentB.id, paidFor);
+    expect((await studentB.client.rpc("register_for_event", { _event_id: other })).error?.message).toMatch(/this month/i);
+    expect((await studentB.client.rpc("register_for_event", { _event_id: paidFor })).error).toBeNull();
+    await admin.from("events").delete().in("id", [paidFor, other]);
+  });
+});
+
+describe("under-18s", () => {
+  it("can book once paid, without a guardian step", async () => {
+    await paid(minor.id);
+    const { data } = await minor.client.from("individual_profiles").select("guardian_consent_status").single();
+    expect(data!.guardian_consent_status).toBe("not_required");
+    expect((await minor.client.rpc("register_for_event", { _event_id: eventId })).error).toBeNull();
   });
 });
 

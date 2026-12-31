@@ -29,7 +29,7 @@ export default function IndividualsPage() {
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {WHO_CAN_PARTICIPATE.slice(0, 8).map((w) => <li key={w.group} className="rounded-md border border-border bg-white p-3"><p className="font-semibold text-primary">{w.group}</p><p className="text-sm text-muted-foreground">{w.detail}</p></li>)}
             </ul>
-            <p className="mt-6 text-sm text-muted-foreground">Under 18? Your parent or guardian will get a consent request. Your contact details are never shown to investors or published.</p>
+            <p className="mt-6 text-sm text-muted-foreground">Your contact details are never shown to investors or published.</p>
           </div>
         </div>
       </Section>

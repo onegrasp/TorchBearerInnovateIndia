@@ -6,17 +6,19 @@ Read this and `docs/` before changing anything. The product spec is OneGrasp's b
 - Three public entry points only: Investors, Institutions, Individuals. Keep registration short; collect more later.
 - Every dashboard shows one clear next action. No empty or fake metrics; all numbers come from the database.
 - Never imply investment, scholarships, publication, conference acceptance, DOI, selection or awards are guaranteed.
+- Individuals (₹2,000), institutions and investors (₹30,000 each) pay a registration fee per monthly YGIC, 18% GST included. Amounts come from `participation_fees`. Dashboards open after payment; students enrolled by a paid institution are covered.
 - YGIC never requires paying for the Torchbearer Programme. Non-selection never creates an invoice. Recommendations are optional.
 - Package price and components come from `programme_packages` / `package_components`, never hardcoded. Enrolments store an immutable snapshot.
 - Enrolment activates only after server-side verification (checkout signature + gateway fetch) or webhook, never on browser success alone.
 - Targets are labelled targets; results show only when marked verified.
 - Real OneGrasp/YGIC media only. Image areas are labelled placeholders until assets arrive. No AI people or stock "event" photos.
-- Minors: guardian consent before event registration or YGIC submission; no contact details to investors or institutions.
+- Minors: no guardian consent step (owner's decision). Never show their projects to investors; no contact details to investors or institutions.
 
 ## Architecture
 - Next.js App Router. Note Next 16: `src/proxy.ts` (not middleware), async `params`/`searchParams`/`cookies()`. Cache Components are off.
 - Server Actions in `src/server/actions/*` validate with Zod and use the user's Supabase session (RLS applies).
-- `src/lib/supabase/admin.ts` (service role) is server-only and used only for registration, payments and webhooks.
+- `src/lib/supabase/admin.ts` (service role) is server-only and used only for registration, student enrolment, payments, webhooks and email.
+- Emails are queued in `message_outbox` and sent by `src/lib/email` over SMTP.
 - Staff changes to protected columns go through `security definer` SQL functions that check `has_permission()`.
 
 ## Database

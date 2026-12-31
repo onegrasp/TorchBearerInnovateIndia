@@ -55,20 +55,20 @@ export default async function HomePage() {
   const fee = pkg ? formatINR(pkg.fee_paise) : null;
 
   const paths = [
-    { who: "I have an idea", what: "Enter it in the Youth Global Innovation Championship (YGIC).", cost: "No fee to enter. You never have to buy the training.",
+    { who: "I have an idea", what: "Enter it in the Youth Global Innovation Championship (YGIC).", cost: "₹2,000 registration, including GST. You never have to buy the training.",
       action: <RegisterButton audience="individual">Register and submit</RegisterButton>, more: "/ygic/how-it-works" },
     { who: "I don't have an idea yet", what: "Join the Torchbearer Programme: training and mentoring to find and build one.", cost: fee ? `${fee} per student, including GST.` : "Paid programme. The fee is shown before you pay.",
       action: <RegisterButton audience="individual">Register for training</RegisterButton>, more: "/torchbearer-programme" },
-    { who: "I run a school or college", what: "Host YGIC and bring your students to it.", cost: "A hosting fee applies. It is shown before you pay.",
+    { who: "I run a school or college", what: "Host YGIC and bring your students to it.", cost: "₹30,000 registration, including GST. Your students are enrolled at no extra charge.",
       action: <RegisterButton audience="institution">Register institution</RegisterButton>, more: "/institutions" },
-    { who: "I am an investor", what: "See screened student projects and ask to meet the teams.", cost: "A participation fee applies. It is shown before you pay.",
+    { who: "I am an investor", what: "See screened student projects and ask to meet the teams.", cost: "₹30,000 registration, including GST.",
       action: <RegisterButton audience="investor">Register as investor</RegisterButton>, more: "/investors" },
   ];
   const faqs: [string, string][] = [
     ["What is Torchbearer Innovate India?", "A platform by OneGrasp, Hyderabad, where students and innovators present ideas, get feedback and get help building them. The championship inside it is called YGIC."],
     ["Who can take part?", "School students from Class 6, ITI, diploma and college students, graduates, researchers, faculty, founders and working professionals."],
-    ["Do I have to pay to enter YGIC?", "No. The paid training is optional."],
-    ["I am under 18. Can I register?", "Yes. A parent or guardian must give consent before you submit an idea or book an event."],
+    ["Do I have to pay to enter YGIC?", "Yes, the registration fee: ₹2,000 for individuals, including GST. The Torchbearer training is separate and optional."],
+    ["I am under 18. Can I register?", "Yes. Students from Class 6 can register."],
     ["Are prizes or investment guaranteed?", "No. Selection, recognition, publication and investment depend on evaluation and are never guaranteed."],
   ];
 

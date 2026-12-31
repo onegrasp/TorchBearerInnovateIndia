@@ -56,9 +56,9 @@ Variety matters: these projects sit in five different fields. Students choose be
   {
     slug: "parents-guide-to-student-innovation-competitions",
     title: "A parent's guide to student innovation competitions",
-    description: "Consent, safety, fees and realistic expectations: what parents should check before a child joins an innovation competition.",
+    description: "Safety, fees and realistic expectations: what parents should check before a child joins an innovation competition.",
     category: "Students",
-    keywords: ["competitions for school students India", "parent consent innovation competition", "student safety"],
+    keywords: ["competitions for school students India", "student safety"],
     image: "ygic-054",
     body: `An innovation competition can build real confidence. Check a few things first.
 
@@ -70,7 +70,7 @@ Variety matters: these projects sit in five different fields. Students choose be
 - Will photographs or names be published, and can I refuse?
 
 ## Our position
-A parent or guardian's consent is required before a minor registers for an event or submits to YGIC. Contact details of minors are not given to investors or institutions. YGIC never requires buying the Torchbearer Programme. Read our [child safeguarding](/safeguarding), [privacy](/privacy) and [refund](/refund-policy) pages.
+Parents should know when their child registers or pays. Contact details of minors are not given to investors or institutions. YGIC never requires buying the Torchbearer Programme. Read our [child safeguarding](/safeguarding), [privacy](/privacy) and [refund](/refund-policy) pages.
 
 ## Set expectations
 Most entrants will not receive a prize. Talk beforehand about what your child hopes to learn, so that the result does not decide whether it was worthwhile.

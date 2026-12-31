@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Compass, Lightbulb, ShieldAlert, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Lightbulb, Sparkles } from "lucide-react";
 import { NextSteps } from "@/components/dashboard/next-steps";
-import { TrainingFee } from "@/components/dashboard/training-fee";
 import { PackageDetails } from "@/components/dashboard/package-breakdown";
 import { getActivePackage } from "@/lib/data/public";
 import { PageTitle } from "@/components/dashboard/shell";
-import { Card, CardBody, CardHeader, EmptyState, Notice } from "@/components/ui/card";
+import { Card, CardBody, CardHeader, EmptyState } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { requireViewer } from "@/lib/auth";
@@ -16,7 +15,6 @@ import { cn, formatDate, formatINR } from "@/lib/utils";
 
 function nextAction(ctx: Awaited<ReturnType<typeof getIndividualContext>>) {
   const p = ctx.profile;
-  if (p?.is_minor && p.guardian_consent_status === "pending") return { title: "Ask your parent or guardian to approve", body: `We emailed ${ctx.guardian?.guardian_email ?? "your guardian"}. Until they agree, you can save drafts but can't submit or book events.`, href: "/dashboard/individual/profile", cta: "Check consent status", tone: "warning" as const };
   const clar = ctx.projects.find((x) => x.status === "needs_clarification");
   if (clar) return { title: `Answer the question on “${clar.title}”`, body: clar.clarification_request ?? "The YGIC team asked for more detail.", href: `/dashboard/individual/projects/${clar.id}`, cta: "Answer now" };
   const draft = ctx.projects.find((x) => x.status === "draft");
@@ -45,12 +43,6 @@ export default async function IndividualOverview({ searchParams }: { searchParam
   return (
     <>
       <PageTitle title={welcome ? `Welcome, ${first}` : `Hello, ${first}`} description="Here's where you are and what to do next." />
-      {ctx.profile?.is_minor && ctx.profile.guardian_consent_status === "pending" && (
-        <div className="mb-6"><Notice tone="warning" title="Waiting for your parent or guardian"><span className="flex items-start gap-2"><ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />We sent a consent request to {ctx.guardian?.guardian_name}. You can explore and save drafts meanwhile.</span></Notice></div>
-      )}
-
-      <TrainingFee userId={viewer.id} />
-
       {askPath ? (
         <Card className="mb-8 overflow-hidden">
           <div className="grain-navy px-6 py-8 text-white md:px-8">
@@ -78,7 +70,7 @@ export default async function IndividualOverview({ searchParams }: { searchParam
           </div>
         </Card>
       ) : (
-        <Card className={cn("mb-8 border-l-4", action.tone === "warning" ? "border-l-warning" : "border-l-accent")}>
+        <Card className="mb-8 border-l-4 border-l-accent">
           <CardBody className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex gap-4">
               <Sparkles className="mt-1 size-5 shrink-0 text-accent-strong" aria-hidden />
@@ -90,9 +82,9 @@ export default async function IndividualOverview({ searchParams }: { searchParam
       )}
 
       <NextSteps title="How to take part in YGIC" description="YGIC runs every month in Hyderabad." steps={[
-        { title: "If you have an idea: there is no programme fee", text: "Create your project, describe the problem and your solution, and submit it.", href: "/dashboard/individual/projects/new", cta: "Create my project" },
-        { title: "If you don't have an idea yet: join the training", text: `Apply to the Torchbearer Programme${pkg ? ` (${formatINR(pkg.fee_paise)})` : ""}. Pay at the top of this page to start.`, href: "/dashboard/individual/programme", cta: "About the training" },
-        { title: "Book a YGIC date", text: "Choose a monthly programme and reserve your place.", href: "/events", cta: "See the dates" },
+        { title: "If you have an idea: submit it", text: "Create your project, describe the problem and your solution, and submit it.", href: "/dashboard/individual/projects/new", cta: "Create my project" },
+        { title: "If you don't have an idea yet: join the training", text: `Apply to the Torchbearer Programme${pkg ? ` (${formatINR(pkg.fee_paise)})` : ""}. The training is optional and paid separately.`, href: "/dashboard/individual/programme", cta: "About the training" },
+        { title: "Book a YGIC date", text: "Your registration covers the month you chose. Your QR ticket is in My ID pass.", href: "/events", cta: "See the dates" },
       ]} />
       {pkg && <PackageDetails pkg={pkg} title="Don't have an idea yet? What the training gives you"
         intro="The Torchbearer Programme takes you from finding your strengths to presenting an idea. If you already have an idea, you don't need it to take part in YGIC." />}

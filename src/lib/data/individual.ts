@@ -3,19 +3,18 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function getIndividualContext(uid: string) {
   const supabase = await createClient();
-  const [profile, projects, regs, apps, enrol, recs, guardian, discovery] = await Promise.all([
+  const [profile, projects, regs, apps, enrol, recs, discovery] = await Promise.all([
     supabase.from("individual_profiles").select("*, institutions(name)").eq("user_id", uid).maybeSingle(),
     supabase.from("innovation_projects").select("id, title, status, stage, sector, updated_at, clarification_request").eq("owner_id", uid).order("updated_at", { ascending: false }),
     supabase.from("event_registrations").select("id, status, ticket_code, events(id, slug, name, starts_at, venue_name, status)").eq("user_id", uid).neq("status", "cancelled"),
     supabase.from("programme_applications").select("id, status, created_at, source").eq("user_id", uid).order("created_at", { ascending: false }),
     supabase.from("programme_enrolments").select("id, status, price_paise, funding").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("programme_recommendations").select("id, status, reason").eq("user_id", uid).in("status", ["recommended", "clarification_requested"]),
-    supabase.from("guardian_consents").select("guardian_name, guardian_email, status, token").eq("user_id", uid).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("discovery_progress").select("step_key").eq("user_id", uid),
   ]);
   return {
     profile: profile.data, projects: projects.data ?? [], registrations: regs.data ?? [], applications: apps.data ?? [],
-    enrolment: enrol.data, recommendations: recs.data ?? [], guardian: guardian.data, discovery: (discovery.data ?? []).map((d) => d.step_key),
+    enrolment: enrol.data, recommendations: recs.data ?? [], discovery: (discovery.data ?? []).map((d) => d.step_key),
   };
 }
 

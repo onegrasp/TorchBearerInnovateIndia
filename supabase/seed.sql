@@ -61,13 +61,13 @@ insert into public.faq_items (topic, question, answer, sort) values
 ('ygic', 'Do I need a prototype to take part in YGIC?', 'No. A clear idea is enough to start. Judges look at the problem, your solution and how well you can explain it. Expectations are set by age and project stage, so a school concept is never judged like a running startup.', 1),
 ('ygic', 'Can I take part as a team?', 'Yes. You can present alone or as a team. Add your team members when you create your project.', 2),
 ('ygic', 'Does YGIC guarantee funding or an award?', 'No. Investment, scholarships, partnerships and awards depend on evaluation, partner interest, eligibility and due diligence. Every participant who is not selected receives feedback.', 3),
-('programme', 'Do I have to join the Torchbearer Programme to take part in YGIC?', 'No. YGIC never requires paying for the programme, and not being selected never creates a fee. The programme is optional structured support.', 1),
+('programme', 'Do I have to join the Torchbearer Programme to take part in YGIC?', 'No. Taking part in YGIC needs only your registration fee, never the Torchbearer Programme, and not being selected never creates a fee. The programme is optional structured support.', 1),
 ('programme', 'What does the ₹25,000 fee cover?', 'Five components with a total stated value of ₹1,00,000: Career Growth, Entrepreneurship & Investor Training, Research & International Conferences, a Documentary Reel and USA Magazine Publishing. Exact deliverables, duration, taxes and refund terms are confirmed before you pay.', 2),
 ('programme', 'Is magazine publication or conference acceptance guaranteed?', 'No. Publication and conference acceptance follow editorial and review rules. A DOI is registered only for eligible scholarly outputs that meet the registration agency''s criteria.', 3),
 ('institutions', 'Our institution is not in the list. Can we join?', 'Yes. Choose "Other – Enter Institution Name" at the top of the list and fill in your details. Any genuine institution can request onboarding.', 1),
 ('institutions', 'What can our institution see about students?', 'Only your own students, only the fields their consent allows, and never contact details of minors.', 2),
 ('investors', 'What can investors see?', 'Verified investors see screened projects whose innovators chose to be visible: the problem, solution, sector and stage. Team identities and documents are shared only after the innovator accepts an introduction.', 1),
-('general', 'Is there a fee to register?', 'Registering an account is free for investors, institutions and individuals. Event fees, if any, are shown on each event page.', 1);
+('general', 'Is there a fee to register?', 'Yes. The registration fee, including 18% GST, is ₹2,000 for individuals, ₹30,000 for schools, colleges and universities, and ₹30,000 for investors. It covers the monthly YGIC you choose.', 1);
 
 insert into public.site_settings (key, value) values
 ('contact', '{"email": null, "phone": null, "address": null, "organisation": "OneGrasp, Hyderabad"}');

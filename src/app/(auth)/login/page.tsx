@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p role="status" className="rounded-md border border-border bg-surface-warm p-4 text-sm text-foreground">That link has expired or was already used. If you have already confirmed your email, log in below.</p>
       )}
       <LoginForm next={next} />
-      <p className="text-sm text-muted-foreground">New here? <Link href="/register" className="font-semibold text-primary underline">Create a free account</Link></p>
+      <p className="text-sm text-muted-foreground">New here? <Link href="/register" className="font-semibold text-primary underline">Create an account</Link></p>
     </div>
   );
 }

@@ -14,8 +14,8 @@ type Project = {
   investor_visible?: boolean; institution_visible?: boolean; team_members?: string;
 };
 
-export function ProjectForm({ action, project = {}, events, canSubmit, hasInstitution }: {
-  action: (prev: FormState, fd: FormData) => Promise<FormState>; project?: Project; events: { id: string; name: string }[]; canSubmit: boolean; hasInstitution: boolean;
+export function ProjectForm({ action, project = {}, events, hasInstitution }: {
+  action: (prev: FormState, fd: FormData) => Promise<FormState>; project?: Project; events: { id: string; name: string }[]; hasInstitution: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
   const [team, setTeam] = useState(project.team_type ?? "individual");
@@ -98,9 +98,8 @@ export function ProjectForm({ action, project = {}, events, canSubmit, hasInstit
         </CardBody>
       </Card>
       <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-background/95 px-4 py-4 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
-        {!canSubmit && <p className="mr-auto text-sm text-warning">Submitting needs your parent or guardian's consent. You can save a draft.</p>}
         <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending}>Save draft</Button>
-        <Button type="submit" name="intent" value="submit" disabled={pending || !canSubmit}>Submit for screening</Button>
+        <Button type="submit" name="intent" value="submit" disabled={pending}>Submit for screening</Button>
       </div>
     </form>
   );

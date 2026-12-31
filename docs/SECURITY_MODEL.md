@@ -9,9 +9,9 @@
   - Introductions need the innovator's acceptance (`respond_to_introduction`).
   - Institutions see students only via `institution_students()`: their own institution, students who consented, no contact details or dates of birth.
   - Evaluators see only assigned projects, must declare conflicts before submitting, and cannot score after declaring a conflict.
-- **Minors**: guardian consent by token link; event registration and YGIC submission are blocked until granted.
+- **Minors**: no guardian consent step (removed at the owner's request). Their projects are never shown to investors and their contact details are never shared.
 - **Files**: private buckets (`project-documents`, `verification-documents`) with per-user folders; public `media-library` writable only by media staff.
-- **Audit**: `audit_logs` records verification, onboarding, project status, decisions, enrolment activation, role changes and guardian responses.
+- **Audit**: `audit_logs` records verification, onboarding, project status, decisions, enrolment activation, and role changes.
 - **Web**: CSP and security headers in `next.config.ts`; rate limits on register, login, password reset and contact (in-memory; use Redis when running more than one instance); honeypot on the contact form; CSV exports guard against formula injection.
 
 Tested by `tests/integration/rls.test.ts` (anonymous, individual, institution, investor and evaluator cases).

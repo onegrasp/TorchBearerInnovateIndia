@@ -6,6 +6,6 @@ export default function Page() {
     { h: "Your ideas", p: ["You keep ownership of your ideas and materials. You give OneGrasp permission to use them only to run screening, evaluation, events and the connections you agree to."] },
     { h: "No guarantees", p: ["Investment, scholarships, partnerships, awards, prototype support, publication and conference acceptance depend on evaluation, eligibility, partner decisions and due diligence. None is guaranteed."] },
     { h: "Investors", p: ["Investors must keep project information confidential and may not contact innovators outside the introduction process. An expression of interest is not a commitment."] },
-    { h: "Payments", p: ["Programme fees are shown before you pay, with taxes and refund terms. Enrolment activates only after the payment is confirmed."] },
+    { h: "Payments", p: ["The registration fee is shown before you pay, including GST, and covers the monthly programme you choose. Accounts and passes activate only after the payment is confirmed. Programme fees are shown separately."] },
   ]} />;
 }

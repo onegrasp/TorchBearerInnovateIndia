@@ -3,6 +3,7 @@ import type { NavItem } from "./nav";
 
 export const INDIVIDUAL_NAV: NavItem[] = [
   { href: "/dashboard/individual", label: "Overview", exact: true },
+  { href: "/dashboard/pass", label: "My ID pass" },
   { href: "/dashboard/individual/projects", label: "My projects" },
   { href: "/dashboard/individual/discover", label: "Discover an idea" },
   { href: "/dashboard/individual/events", label: "Events and YGIC" },
@@ -15,6 +16,7 @@ export const INDIVIDUAL_NAV: NavItem[] = [
 
 export const INVESTOR_NAV: NavItem[] = [
   { href: "/dashboard/investor", label: "Overview", exact: true },
+  { href: "/dashboard/pass", label: "My ID pass" },
   { href: "/dashboard/investor/discover", label: "Discover innovations" },
   { href: "/dashboard/investor/saved", label: "Saved projects" },
   { href: "/dashboard/investor/pipeline", label: "Pipeline and meetings" },
@@ -25,6 +27,8 @@ export const INVESTOR_NAV: NavItem[] = [
 
 export const INSTITUTION_NAV: NavItem[] = [
   { href: "/dashboard/institution", label: "Overview", exact: true },
+  { href: "/dashboard/pass", label: "My ID pass" },
+  { href: "/dashboard/institution/enrol", label: "Enrol students" },
   { href: "/dashboard/institution/students", label: "Student directory" },
   { href: "/dashboard/institution/projects", label: "Innovation submissions" },
   { href: "/dashboard/institution/invite", label: "Invite students" },

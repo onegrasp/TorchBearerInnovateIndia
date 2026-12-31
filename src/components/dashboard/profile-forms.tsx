@@ -26,7 +26,7 @@ export function IndividualProfileForm({ p }: { p: { full_name: string; mobile: s
 const LABELS = {
   share_with_institution: ["Share my participation with my institution", "Name, category and project status only. Never contact details."],
   investor_visibility: ["Allow verified investors to see summaries of projects I mark visible", "Turning this off hides all your projects from investors."],
-  media_usage: ["OneGrasp may publish photos or video of me from events", "For under-18s, a parent or guardian decides this."],
+  media_usage: ["OneGrasp may publish photos or video of me from events", "Optional. Not offered to under-18s."],
   marketing: ["Send me news about events and opportunities", "Email only. Unsubscribe any time."],
 } as const;
 

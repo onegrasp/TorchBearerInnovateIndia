@@ -20,7 +20,9 @@ Keep the project on the E: drive (C: is short of space).
 
 Demo accounts (password `Demo@12345`): `admin@demo.local`, `student@demo.local`, `investor@demo.local`, `institution@demo.local`, `judge@demo.local`.
 
-Local emails (confirmations, guardian consent) can be read in Mailpit at http://127.0.0.1:54324.
+Local emails from Supabase Auth (confirmations, password reset) can be read in Mailpit at http://127.0.0.1:54324.
+
+The app's own emails (welcome, receipt and ID pass, student invite, support) go over SMTP. Set the `SMTP_*` variables in `.env.local`; without them they wait in the `message_outbox` table.
 
 ## Checks
 

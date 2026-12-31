@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireViewer } from "@/lib/auth";
+import { flushEmailSoon } from "@/lib/email/flush";
 import { createGatewayOrder, fetchGatewayPayment, isLiveKey, paymentMode, settleOrder, signPayment, verifyCheckoutSignature } from "@/lib/payments/razorpay";
 
 type R = { ok: boolean; message?: string; fieldErrors?: Record<string, string> } | null;
@@ -90,9 +91,10 @@ export async function verifyEnrolmentPayment(input: z.infer<typeof verifySchema>
     console.error("payment settlement failed", e);
     return { ok: false, message: "We couldn't confirm your payment yet. If money was taken, don't pay again; contact support if it isn't shown as paid." };
   }
+  flushEmailSoon();
   revalidatePath("/dashboard", "layout");
   if (!res.ok) return { ok: false, message: "The payment did not go through." };
-  return { ok: true, pending: "pending" in res && res.pending, message: "pending" in res && res.pending ? "Payment authorised. We'll confirm shortly." : order.purpose === "programme_enrolment" ? "Payment received. Your enrolment is active." : "Payment received. Thank you." };
+  return { ok: true, pending: "pending" in res && res.pending, message: "pending" in res && res.pending ? "Payment authorised. We'll confirm shortly." : order.purpose === "programme_enrolment" ? "Payment received. Your enrolment is active." : "Payment received. Your ID pass is ready." };
 }
 
 /** Local test simulator only: produces a correctly signed payment response without any gateway. */

@@ -8,13 +8,12 @@ describe("registration validation", () => {
     expect(accountSchema.safeParse({ full_name: "Asha", email: "a@b.in", mobile: "9876543210", password: "abc12345" }).success).toBe(false);
     expect(accountSchema.safeParse({ full_name: "Asha", email: "a@b.in", mobile: "+91 98765 43210", password: "abc12345" }).success).toBe(true);
   });
-  it("treats school students and under-18s as minors needing guardian details", () => {
+  it("treats school students and under-18s as minors", () => {
     expect(isMinor("2015-01-01")).toBe(true);
     expect(isMinor("1995-01-01", "school_student")).toBe(true);
     expect(isMinor("1995-01-01", "graduate")).toBe(false);
     const base = { category: "school_student", date_of_birth: "2012-02-02", state: "Telangana", district: "Hyderabad", has_idea: "no" };
-    expect(individualSchema.safeParse(base).success).toBe(false);
-    expect(individualSchema.safeParse({ ...base, guardian_name: "Parent", guardian_email: "p@x.in" }).success).toBe(true);
+    expect(individualSchema.safeParse(base).success).toBe(true);
   });
   it("needs a name and district when the institution is 'Other'", () => {
     const base = { state: "Telangana", institution_type: "private_college", principal_name: "Dr P", designation: "Dean", official_email: "a@b.edu" };
